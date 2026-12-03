@@ -1,0 +1,143 @@
+<div class="booking-container">
+  <div class="header">
+    <h1>{{ 'booking.myBookings' | translate }}</h1>
+    <button class="btn-primary" routerLink="/booking/form">
+      <mat-icon>add</mat-icon>
+      {{ 'booking.newBooking' | translate }}
+    </button>
+  </div>
+
+  <div class="filters" *ngIf="!isLoading">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>{{ 'booking.list.searchByVehicle' | translate }}</mat-label>
+      <mat-select [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()">
+        <mat-option value="">{{ 'booking.list.allVehicles' | translate }}</mat-option>
+        @for (name of vehicleOptions; track name) {
+          <mat-option [value]="name">{{ name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="sort-field">
+      <mat-label>{{ 'booking.list.sortBy' | translate }}</mat-label>
+      <mat-select [(ngModel)]="sortBy" (ngModelChange)="onSortChange()">
+        <mat-option value="date">{{ 'booking.list.sortDate' | translate }}</mat-option>
+        <mat-option value="vehicle">{{ 'booking.list.sortVehicle' | translate }}</mat-option>
+        <mat-option value="status">{{ 'booking.list.sortStatus' | translate }}</mat-option>
+        <mat-option value="archived">{{ 'booking.list.sortArchived' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="order-field">
+      <mat-label>{{ 'booking.list.order' | translate }}</mat-label>
+      <mat-select [(ngModel)]="sortOrder" (ngModelChange)="onSortChange()">
+        <mat-option value="desc">{{ 'booking.list.newest' | translate }}</mat-option>
+        <mat-option value="asc">{{ 'booking.list.oldest' | translate }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-icon-button (click)="clearFilters()" [title]="'booking.list.clearFilters' | translate" [attr.aria-label]="'booking.list.clearFilters' | translate">
+      <mat-icon>clear</mat-icon>
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <p>{{ 'booking.loadingBookings' | translate }}</p>
+  </div>
+
+  <div class="bookings-grid" *ngIf="!isLoading">
+    <div class="booking-card" *ngFor="let booking of filteredBookings">
+      <div class="booking-header">
+        <h3>{{ booking.vehicleName }}</h3>
+        <span
+          class="status"
+          [class.status-pending]="booking.status === 'pending'"
+          [class.status-completed]="booking.status === 'completed'"
+          [class.status-cancelled]="booking.status === 'cancelled'"
+          [class.status-confirmed]="booking.status === 'confirmed'"
+          [class.status-active]="booking.status === 'active'"
+        >
+          {{ 'booking.status.' + booking.status | translate }}
+        </span>
+      </div>
+      <div class="booking-details">
+        <div class="detail">
+          <mat-icon>location_on</mat-icon>
+          <span
+            >{{ booking.startLocationName }} → {{ booking.endLocationName
+            }}</span
+          >
+        </div>
+        <div class="detail">
+          <mat-icon>schedule</mat-icon>
+          <span>{{ isValidDate(booking.startDate) ? (booking.startDate | date:'short') : '—' }}</span>
+        </div>
+        <div class="detail">
+          <mat-icon>access_time</mat-icon>
+          <span>{{ booking.duration ? booking.duration + ' ' + ('booking.minutes' | translate) : '—' }}</span>
+        </div>
+        <div class="detail">
+          <mat-icon>attach_money</mat-icon>
+          <span>{{ booking.finalCost != null ? '$' + booking.finalCost.toFixed(2) : '—' }}</span>
+        </div>
+      </div>
+      <div class="booking-actions">
+        <button
+          type="button"
+          class="btn-details"
+          (click)="openDetails(booking.id)"
+          [title]="'booking.details.open' | translate"
+          [attr.aria-label]="'booking.details.open' | translate"
+        >
+          <mat-icon>arrow_outward</mat-icon>
+        </button>
+        <button
+          class="btn-activate"
+          (click)="activateBooking(booking)"
+          *ngIf="booking.status === 'pending' || booking.status === 'confirmed'"
+          [disabled]="isActivating"
+        >
+          <mat-icon>play_circle_filled</mat-icon>
+          {{ 'booking.activate' | translate }}
+        </button>
+        @if (booking.status !== 'completed' && booking.status !== 'cancelled') {
+        <button
+          class="btn-secondary"
+          (click)="editBooking(booking.id)"
+          [disabled]="booking.status === 'active'"
+        >
+          <mat-icon>edit</mat-icon>
+          {{ 'booking.edit' | translate }}
+        </button>
+        <button
+          class="btn-danger"
+          (click)="cancelBooking(booking.id)"
+          [disabled]="booking.status !== 'pending'"
+        >
+          <mat-icon>cancel</mat-icon>
+          {{ 'booking.cancel' | translate }}
+        </button>
+        }
+        @if ((booking.status === 'completed' || booking.status === 'cancelled') && !booking.archived) {
+        <button
+          class="btn-danger-outline"
+          (click)="archiveBooking(booking.id)"
+        >
+          <mat-icon>archive</mat-icon>
+          {{ 'booking.archive' | translate }}
+        </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredBookings.length === 0">
+    <mat-icon>book_online</mat-icon>
+    <h2>{{ 'booking.noBookings' | translate }}</h2>
+    <p>{{ 'booking.createFirstBooking' | translate }}</p>
+    <button class="btn-primary" routerLink="/booking/form">
+      <mat-icon>add</mat-icon>
+      {{ 'booking.createBooking' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,926 @@
+{
+  "accountSecurity": {
+    "revokeOthers": "Sign out other devices",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password",
+    "passwordHint": "8 to 64 characters (maximum 72 bytes).",
+    "deleteWarning": "This action is permanent. Your account and personal data will be deleted. Fleet history will remain anonymous without your GPS routes or comments.",
+    "saving": "Saving…",
+    "confirm": "Confirm",
+    "wrongPassword": "The current password is incorrect.",
+    "invalidPassword": "The new password must contain 8 to 64 characters and at most 72 bytes.",
+    "activeBookings": "Finish your ride or cancel your bookings before deleting your account.",
+    "requestFailed": "The request could not be completed. Please try again.",
+    "passwordChanged": "Password updated. Other sessions were signed out.",
+    "sessionsRevoked": "Signed out {{count}} additional sessions.",
+    "noOtherSessions": "There are no additional sessions."
+  },
+  "common": {
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "retry": "Retry",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
+    "search": "Search",
+    "filter": "Filter",
+    "viewDetails": "View Details",
+    "book": "Book",
+    "notAvailable": "Not Available",
+    "and": "and",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "navigation": {
+    "home": "Home",
+    "garage": "Garage",
+    "profile": "Profile",
+    "plans": "Plans",
+    "trip": "Trip",
+    "bookings": "Bookings",
+    "user": "User"
+  },
+  "navbar": {
+    "notifications": {
+      "title": "Notifications",
+      "markAllRead": "Mark all as read"
+    },
+    "userMenu": {
+      "subtitle": "Welcome!",
+      "profile": "Profile",
+      "logout": "Log Out"
+    }
+  },
+  "auth": {
+    "login": {
+      "welcome": "Welcome to WeRide",
+      "title": "Sign In",
+      "subtitle": "Your urban mobility, on demand",
+      "continueWithGoogle": "Continue with Google",
+      "loginWithPhone": "Sign in with phone number",
+      "loginWithEmail": "Sign in with company email",
+      "continueAsGuest": "Continue as guest",
+      "terms": "By continuing, you accept the",
+      "privacyPolicy": "Privacy Policy",
+      "termsOfUse": "Terms of Use",
+      "ofWeRide": "of WeRide",
+      "loadingMessage": "Loading WeRide data...",
+      "termsLine": "By continuing, you accept the Privacy Policy and Terms of Use of WeRide."
+    },
+    "phoneLogin": {
+      "title": "Enter Phone Number",
+      "subtitle": "It is necessary to enter your phone number to continue",
+      "prefix": "Prefix",
+      "phone": "Phone",
+      "phonePlaceholder": "912345678",
+      "verificationCode": "Verification Code",
+      "codeSent": "We have sent a 4-digit code to the number",
+      "copy": "Copy",
+      "copied": "✓ Copied"
+    },
+    "emailLogin": {
+      "title": "Sign In",
+      "subtitle": "Sign in with your corporate email",
+      "email": "Email",
+      "password": "Password",
+      "forgotPassword": "Forgot your password?",
+      "rememberMe": "Remember me",
+      "signIn": "Sign In",
+      "errorTitle": "An Error Occurred",
+      "invalidCredentials": "Incorrect email or password.",
+      "connectionError": "We could not reach the server. Check your connection and try again.",
+      "timeout": "The server took too long to respond. Please try again.",
+      "waking": "The server is starting up; this can take up to a minute. Please keep this page open."
+    },
+    "register": {
+      "title": "Enter your information",
+      "subtitle": "Create your account with your company email",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "createAccount": "Create Account",
+      "alreadyHaveAccount": "Already have an account?",
+      "login": "Sign In",
+      "errorTitle": "An Error Occurred",
+      "successTitle": "Verified Successfully",
+      "successMessage": "OTP entered correctly",
+      "failed": "We could not create the account. Please try again in a few minutes.",
+      "emailTaken": "This email is already registered."
+    },
+    "verification": {
+      "title": "Enter verification code",
+      "subtitle": "You will receive a verification code via WhatsApp",
+      "enterCode": "Enter verification code",
+      "codeSentTo": "Code sent to",
+      "resendCode": "Resend code",
+      "verify": "Verify",
+      "errorTitle": "An Error Occurred"
+    }
+  },
+  "garage": {
+    "title": "Vehicle Garage",
+    "loading": "Loading vehicles...",
+    "error": "Error loading vehicles. Please try again.",
+    "filterError": "Error applying filters.",
+    "noResults": "No vehicles found with the applied filters.",
+    "priceAndRating": "Price and Rating",
+    "pricePerMinute": "Price per Minute",
+    "minPrice": "Min Price ($/min)",
+    "maxPrice": "Max Price ($/min)",
+    "loadingFavorites": "Loading favorites...",
+    "filters": "Filters",
+    "vehicleType": "Vehicle Type",
+    "status": "Status",
+    "brand": "Brand",
+    "brandPlaceholder": "E.g: Xiaomi",
+    "minRating": "Min Rating",
+    "minBattery": "Min battery",
+    "priceRange": "Price ($/min)",
+    "allBrands": "All",
+    "applyFilters": "Apply Filters",
+    "clear": "Clear",
+    "all": "All",
+    "tabs": {
+      "allVehicles": "All Vehicles",
+      "favorites": "Favorites"
+    },
+    "favorites": {
+      "title": "My Favorite Vehicles",
+      "noFavorites": "You don't have favorite vehicles yet.",
+      "addMessage": "Mark your preferred vehicles to easily find them here.",
+      "exploreVehicles": "Explore Vehicles",
+      "loading": "Loading favorites...",
+      "addedToFavorites": "Added to favorites",
+      "removedFromFavorites": "Removed from favorites",
+      "error": "Error updating favorites"
+    },
+    "details": {
+      "basicInfo": "Basic Information",
+      "brand": "Brand",
+      "model": "Model",
+      "year": "Year",
+      "color": "Color",
+      "licensePlate": "License Plate",
+      "type": "Type",
+      "performance": "Performance",
+      "maxSpeed": "Max Speed",
+      "weight": "Weight",
+      "totalKilometers": "Total Kilometers",
+      "rating": "Rating",
+      "maintenance": "Maintenance",
+      "maintenanceStatus": "Status",
+      "lastMaintenance": "Last Maintenance",
+      "nextMaintenance": "Next Maintenance",
+      "features": "Features",
+      "reserveVehicle": "Reserve Vehicle",
+      "vehicleImageAlt": "Vehicle image"
+    },
+    "vehicle": {
+      "status": "Status",
+      "price": "Price",
+      "rating": "Rating",
+      "battery": "Battery",
+      "criticalBattery": "Critical battery (below 15%). This vehicle cannot be booked.",
+      "maxSpeed": "Max Speed",
+      "range": "Range",
+      "reserve": "Book",
+      "viewDetails": "View Details",
+      "statuses": {
+        "available": "Available",
+        "reserved": "Reserved",
+        "maintenance": "Under Maintenance",
+        "in_use": "In Use",
+        "unavailable": "Unavailable"
+      },
+      "types": {
+        "electric_scooter": "Electric Scooter",
+        "bike": "Bicycle",
+        "electric_bike": "Electric Bike"
+      },
+      "id": "Vehicle ID"
+    },
+    "qrScanner": {
+      "title": "Scan the vehicle's QR code",
+      "ok": "All OK.",
+      "scanHere": "Scan here",
+      "simulateScan": "Simulate scanning this vehicle's QR",
+      "codeHint": "Demo: the vehicle QR contains"
+    },
+    "manualUnlock": {
+      "title": "Vehicle Reservation",
+      "phoneNumber": "Enter your cell phone number:",
+      "password": "Enter your password:",
+      "responsibility": "I am responsible for the use of the following vehicle and I take responsibility for possible damages",
+      "unlock": "Unlock"
+    },
+    "reportProblem": {
+      "photo": "Optional photo (JPEG, PNG or WebP, up to 1 MB)",
+      "photoError": "Choose a JPEG, PNG or WebP photo up to 1 MB.",
+      "chargeWaived": "Ride ended without a charge for a fault reported within the first minute.",
+      "error": "Could not submit the report. Please try again.",
+      "saving": "Sending…",
+      "title": "Report a problem",
+      "category": "Indicate the problem category:",
+      "categories": {
+        "brakes": "Brakes",
+        "damage": "Physical damage",
+        "mechanical": "Mechanical failure",
+        "tires": "Tires",
+        "gps": "GPS",
+        "battery": "Battery",
+        "lock": "Lock",
+        "other": "Other (specify)"
+      },
+      "description": "Describe your problem:",
+      "descriptionPlaceholder": "Optional description...",
+      "submit": "Send report"
+    }
+  },
+  "user": {
+    "loadingStats": "Loading stats...",
+    "loadingUserInfo": "Loading user information...",
+    "stats": {
+      "trips": "Trips",
+      "meters": "Meters",
+      "totalSpent": "Total Spent",
+      "rating": "Rating"
+    },
+    "wallet": {
+      "title": "Wallet",
+      "totalSpent": "Total Spent",
+      "recentPayments": "Recent Payments",
+      "noPayments": "No payments registered",
+      "paymentMethods": {
+        "credit_card": "Credit Card",
+        "digital_wallet": "Digital Wallet"
+      }
+    },
+    "settings": {
+      "title": "Settings",
+      "preferences": "Preferences",
+      "account": "Account",
+      "language": "Language",
+      "languageDescription": "Select your preferred language",
+      "languages": {
+        "es": "Spanish",
+        "en": "English",
+        "pt": "Portuguese"
+      },
+      "notifications": "Notifications",
+      "notificationsDescription": "Receive notifications about your trips",
+      "theme": "Theme",
+      "themeDescription": "Choose the application theme",
+      "themes": {
+        "light": "Light",
+        "dark": "Dark",
+        "auto": "Auto"
+      },
+      "personalInfo": "Personal Information",
+      "deleteAccount": "Delete Account",
+      "deleteAccountDescription": "Permanently delete your account and all your data",
+      "saveChanges": "Save Changes",
+      "saved": "Preferences saved"
+    },
+    "profile": {
+      "user": "User",
+      "quickMenu": "Quick Menu",
+      "noProfileInfo": "No profile information found.",
+      "avatarAlt": "User avatar",
+      "configureProfile": "Configure profile",
+      "manageAccount": "Manage your account",
+      "customizeProfile": "Customize your profile"
+    },
+    "security": {
+      "title": "Security Center",
+      "verificationStatus": "Verification Status",
+      "securityInfo": "Security Information",
+      "password": "Password",
+      "change": "Change",
+      "phone": "Phone",
+      "email": "Email",
+      "emergencyContact": "Emergency Contact",
+      "notConfigured": "Not configured",
+      "configure": "Configure",
+      "privacyPreferences": "Privacy Preferences",
+      "notifications": "Notifications",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "invalidPhone": "Enter a valid phone number (7 to 20 digits; may include +, spaces or hyphens).",
+      "tooLong": "The text is too long (100 characters max).",
+      "saved": "Details updated",
+      "saveError": "Could not save. Please try again."
+    },
+    "history": {
+      "title": "History",
+      "trips": "Trips",
+      "bookings": "Bookings",
+      "completedTrips": "Completed Trips",
+      "noTrips": "No trips registered",
+      "trip": "Trip",
+      "completed": "Completed",
+      "pending": "Pending",
+      "noBookings": "No bookings registered",
+      "bookingId": "Booking #"
+    },
+    "help": {
+      "title": "Help",
+      "faqs": "Frequently Asked Questions",
+      "search": "Search frequently asked questions",
+      "noResults": "No results. Contact support through chat. Chat is not available yet; you can use the contact details below.",
+      "contact": "Contact",
+      "contactEmail": "Email",
+      "contactPhone": "Phone",
+      "contactHours": "Business Hours",
+      "resources": "Resources",
+      "userGuide": "User Guide",
+      "videoTutorials": "Video Tutorials",
+      "termsAndConditions": "Terms and Conditions",
+      "faq1": {
+        "question": "How do I book a vehicle?",
+        "answer": "You can book a vehicle from the Garage section. Select the vehicle you want and click \"Book\"."
+      },
+      "faq2": {
+        "question": "How do I cancel a booking?",
+        "answer": "Go to the Bookings section, find your active booking and click \"Cancel\"."
+      },
+      "faq3": {
+        "question": "What payment methods do you accept?",
+        "answer": "We accept credit cards and digital wallets. You can configure your payment methods in the Wallet section."
+      },
+      "faq4": {
+        "question": "How do I contact support?",
+        "answer": "You can use the support email below. Chat is not available yet."
+      },
+      "hours": "Monday to Friday: 9:00 AM - 6:00 PM"
+    },
+    "menu": {
+      "wallet": "Wallet",
+      "history": "History",
+      "security": "Security center",
+      "help": "Help",
+      "settings": "Settings"
+    },
+    "personalInfo": {
+      "photo": "Profile picture",
+      "changePhoto": "Change photo",
+      "photoTooBig": "The photo can't exceed 1 MB",
+      "fixErrors": "Please fix the errors in the form",
+      "userNotLoaded": "Could not load the user",
+      "saved": "Information updated successfully",
+      "saveError": "Could not save the information. Please try again.",
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Enter your full name",
+      "nameRequired": "Name is required",
+      "nameMin": "Name must be at least 2 characters",
+      "phone": "Mobile number",
+      "phoneRequired": "Mobile number is required",
+      "phoneFormat": "The number format is not valid. Use the international format (e.g. +51987654321)",
+      "phoneHint": "International format: +51987654321",
+      "saving": "Saving..."
+    }
+  },
+  "booking": {
+    "form": {
+      "loadError": "Could not load vehicles. Please try again.",
+      "createError": "Could not create the booking. Please try again.",
+      "pastDate": "Date and time must be in the future.",
+      "selectVehicle": "Select a vehicle first.",
+      "draftSaved": "Draft saved",
+      "draftError": "Could not save the draft.",
+      "editUnsupported": "An existing booking can't be modified yet. Cancel it and create a new one."
+    },
+    "destination": {
+      "titleStart": "Where are you going?",
+      "titleChange": "Change destination",
+      "hint": "Tap the map to set your destination. You can move it as many times as you like.",
+      "origin": "Start",
+      "destination": "Destination",
+      "address": "Approximate address",
+      "noPoint": "You haven't picked a destination yet.",
+      "calculating": "Calculating estimate…",
+      "distance": "Distance",
+      "duration": "Time",
+      "minutes": "{{value}} min",
+      "estimatedCost": "Estimated amount",
+      "discount": "Discount",
+      "changeFee": "Destination change fee",
+      "total": "Estimated total",
+      "estimateNote": "Estimate: the final amount depends on the actual trip time.",
+      "changeFeeNote": "Changing the destination during the trip has a fee of {{fee}}.",
+      "confirmStart": "Confirm and start trip",
+      "confirmChange": "Confirm change",
+      "saving": "Saving…",
+      "quoteError": "Could not calculate the estimate. Try another point.",
+      "saveError": "Could not save the destination.",
+      "pendingStart": "Set the destination to start the trip. Your booking is still pending.",
+      "change": "Change destination",
+      "changed": "Destination updated",
+      "estimate": "Estimate"
+    },
+    "title": "Book Vehicle",
+    "electricVehicle": "Electric Micromobility Vehicle",
+    "date": "Date",
+    "unlockTime": "Unlock Time",
+    "duration": "Duration (minutes)",
+    "bookNow": "Book Now",
+    "saveDraft": "Save as Draft",
+    "scheduleUnlock": "Schedule Unlock",
+    "selectDate": "Select Date",
+    "durationHours": "Duration (hours)",
+    "hour": "hour",
+    "hours": "hours",
+    "scheduleUnlockButton": "Schedule Unlock",
+    "loadingBookings": "Loading bookings...",
+    "myBookings": "My Bookings",
+    "newBooking": "New Booking",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "activate": "Activate",
+    "noBookings": "No bookings yet",
+    "createFirstBooking": "Create your first booking to start using WeRide",
+    "createBooking": "Create Booking",
+    "minutes": "minutes",
+    "notAvailable": "N/A",
+    "confirmCancelMessage": "Are you sure you want to cancel this booking?",
+    "cancelSuccess": "Booking cancelled successfully",
+    "cancelError": "Error cancelling booking",
+    "createSuccess": "Booking created successfully",
+    "updateSuccess": "Booking updated successfully",
+    "updateError": "Error updating booking",
+    "notFound": "Booking not found",
+    "activatedSuccessfully": "Booking activated successfully",
+    "activateError": "Error activating booking",
+    "cannotActivate": "This booking cannot be activated",
+    "alreadyHasActive": "You already have an active booking in progress",
+    "vehicleNotAvailable": "Vehicle is not available",
+    "status": {
+      "pending": "Pending",
+      "confirmed": "Confirmed",
+      "active": "In progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "summary": {
+      "title": "Booking Summary",
+      "vehicle": "Vehicle",
+      "type": "Type",
+      "batteryLevel": "Battery Level",
+      "range": "Range",
+      "dateTime": "Date and time",
+      "duration": "Duration",
+      "rate": "Rate",
+      "total": "Total",
+      "notifications": {
+        "smsReminder": "SMS reminder 30 min before",
+        "emailConfirmation": "Email confirmation",
+        "pushNotification": "Push notification when unlocking"
+      },
+      "minutes": "minutes"
+    },
+    "confirmBooking": {
+      "title": "Confirm reservation of this vehicle?",
+      "reserveWithQR": "Reserve with QR",
+      "reserveWithCode": "Reserve with code"
+    },
+    "activeBooking": {
+      "title": "Active reservation",
+      "message": "Your reservation has started. You have **{{minutes}} min** to start your trip",
+      "understand": "Understood."
+    },
+    "bookingEnding": {
+      "title": "Your reservation is about to end!",
+      "message": "You have **{{minutes}} minutes** left before your time ends",
+      "extendTime": "Extend time ($ {{cost}})",
+      "endReservation": "End reservation"
+    },
+    "notifications": {
+      "started": {
+        "title": "Reservation Started",
+        "message": "Your reservation #{{bookingId}} has started. You can now unlock your vehicle and begin your trip."
+      },
+      "expiring": {
+        "title": "Reservation About to Expire",
+        "message": "Your reservation will expire in {{minutes}} minutes. Start your trip now or extend your time."
+      },
+      "expired": {
+        "title": "Reservation Expired",
+        "message": "Your reservation has expired without starting a trip. The vehicle has been released automatically."
+      }
+    },
+    "list": {
+      "searchByVehicle": "Search by vehicle",
+      "allVehicles": "All vehicles",
+      "vehiclePlaceholder": "Vehicle name",
+      "sortBy": "Sort by",
+      "sortDate": "Date",
+      "sortVehicle": "Vehicle",
+      "sortStatus": "Status",
+      "order": "Order",
+      "newest": "Most recent",
+      "oldest": "Oldest",
+      "clearFilters": "Clear filters",
+      "sortArchived": "Archived"
+    },
+    "archive": "Archive",
+    "confirmArchiveMessage": "Archive this booking? It will leave your list; you can view it under “Sort by → Archived”.",
+    "archiveSuccess": "Booking archived successfully",
+    "archiveError": "Error archiving the booking",
+    "unlockCode": {
+      "pendingTitle": "Booking pending",
+      "copy": "Copy code",
+      "expiresHint": "Expires in 15 minutes.",
+      "activateNow": "Activate now",
+      "title": "Manual Unlock",
+      "instructions": "Enter the 6-character code of your booking.",
+      "newCode": "Your new code is",
+      "label": "Unlock code",
+      "required": "The code is required",
+      "length": "The code must be 6 characters",
+      "unlock": "Unlock",
+      "unlocking": "Unlocking...",
+      "success": "Vehicle unlocked successfully",
+      "invalid": "Incorrect code",
+      "error": "Error unlocking the vehicle",
+      "copied": "Code copied"
+    },
+    "details": {
+      "open": "View details",
+      "title": "Booking details",
+      "error": "Could not load the booking details.",
+      "vehicleUnavailable": "Vehicle unavailable",
+      "stationUnavailable": "Station unavailable",
+      "origin": "Origin station",
+      "destination": "Destination station",
+      "destinationAddress": "Destination address",
+      "reservedAt": "Booked on",
+      "scheduledStart": "Scheduled start",
+      "scheduledEnd": "Scheduled end",
+      "live": "Current status",
+      "currentBattery": "Current battery",
+      "estimatedCost": "Estimated cost",
+      "unlockCode": "Unlock code",
+      "codeExpires": "Expires",
+      "codeExpired": "Expired",
+      "trip": "Trip",
+      "actualStart": "Actual start",
+      "actualEnd": "Actual end",
+      "distance": "Distance",
+      "duration": "Duration",
+      "averageSpeed": "Average speed",
+      "rating": "Rating",
+      "charge": "Charges",
+      "total": "Total",
+      "discount": "Discount",
+      "changeFee": "Destination change fee",
+      "finalCost": "Final cost",
+      "paymentMethod": "Payment method",
+      "paymentStatus": "Payment status"
+    }
+  },
+  "trip": {
+    "empty": {
+      "title": "You have no trip in progress",
+      "subtitle": "Book a vehicle now or schedule one for later.",
+      "bookNow": "Book a vehicle now",
+      "scheduleTitle": "Schedule a booking",
+      "scheduleHint": "Pick a date and time for later",
+      "historyTitle": "Trip history",
+      "historyHint": "Review your past trips"
+    },
+    "history": {
+      "loading": "Loading rides…",
+      "error": "Could not load ride history. Please try again.",
+      "empty": "You have no completed rides yet.",
+      "averageSpeed": "Average speed",
+      "cost": "Final cost",
+      "route": "Saved route",
+      "noRoute": "No GPS route was recorded for this ride.",
+      "receiptPending": "Receipt download is not available yet",
+      "downloadReceipt": "Download receipt"
+    },
+    "title": "Trips",
+    "activeTrip": "Active Trip",
+    "tripHistory": "Trip History",
+    "startTrip": "Start Trip",
+    "endTrip": "End Trip",
+    "tripDetails": "Trip Details",
+    "tripDuration": "Trip Duration",
+    "location": "Location",
+    "remainingTime": "Remaining Time",
+    "extraTime": "Extra Time",
+    "loadingTrip": "Loading trip data...",
+    "electricScooter": "Electric Scooter",
+    "leaveRating": "Leave your rating",
+    "settings": "Settings",
+    "trip": "Trip",
+    "dateAndTime": "Date and time",
+    "vehicle": "Vehicle",
+    "distanceTraveled": "Distance traveled",
+    "tripId": "Trip ID",
+    "printReceipt": "Print receipt",
+    "viewDetails": "View details",
+    "seeMore": "See more",
+    "rateTrip": {
+      "skip": "Skip",
+      "error": "Could not submit. Check your connection; the booking must be completed and not already rated.",
+      "stars": "Stars",
+      "tags": {
+        "brakes_ok": "Good brakes",
+        "good_condition": "Good condition",
+        "clean": "Clean",
+        "comfortable": "Comfortable"
+      },
+      "title": "Rate your trip!",
+      "subtitle": "Your opinion helps us improve our service",
+      "commentPlaceholder": "Write a comment here....",
+      "thankYou": "Thank you for your rating!",
+      "savedOffline": "Your rating has been saved locally and will be sent when there is a connection"
+    },
+    "reportProblem": {
+      "photo": "Optional photo (JPEG, PNG or WebP, up to 1 MB)",
+      "photoError": "Choose a JPEG, PNG or WebP photo up to 1 MB.",
+      "chargeWaived": "Ride ended without a charge for a fault reported within the first minute.",
+      "error": "Could not submit the report. Please try again.",
+      "saving": "Sending…",
+      "title": "Report a problem",
+      "category": "Indicate the problem category:",
+      "categories": {
+        "mechanical": "Mechanical failure",
+        "tires": "Tires",
+        "gps": "GPS",
+        "battery": "Battery",
+        "lock": "Lock",
+        "other": "Other (specify)",
+        "brakes": "Brakes",
+        "damage": "Physical damage"
+      },
+      "description": "Describe your problem:",
+      "descriptionPlaceholder": "Optional description...",
+      "submit": "Send report",
+      "reportButton": "Report Problem",
+      "success": "Report sent successfully!",
+      "savedOffline": "Your report has been saved locally and will be sent when there is a connection"
+    },
+    "vehicleInfo": {
+      "battery": "Battery",
+      "brand": "Brand"
+    },
+    "receipt": {
+      "title": "Trip receipt",
+      "route": "Origin → Destination",
+      "tripCost": "Trip cost",
+      "changeFees": "Destination change fees",
+      "total": "Total",
+      "note": "To save it as a PDF, choose \"Save as PDF\" in the print dialog."
+    }
+  },
+  "plans": {
+    "title": "Plans",
+    "selectPlan": "Select Plan",
+    "monthly": "Monthly",
+    "quarterly": "Quarterly",
+    "annual": "Annual",
+    "perMonth": "per month",
+    "perYear": "per year",
+    "loading": "Loading plans...",
+    "loadingPlan": "Loading plan...",
+    "duration": "Duration",
+    "price": "Price",
+    "pricePerMinute": "Price per minute",
+    "discount": "Discount",
+    "freeMinutesPerMonth": "Free minutes per month",
+    "benefits": "Benefits",
+    "pay": "Pay",
+    "maxTripsPerDay": "Max trips per day",
+    "maxMinutesPerTrip": "Max minutes per trip",
+    "notFound": "Plan not found.",
+    "payment": {
+      "cardNumber": "Card Number",
+      "cardNumberPlaceholder": "Card Number",
+      "expiryDate": "Expiry Date",
+      "expiryDatePlaceholder": "MM/YY",
+      "cvv": "CVV",
+      "cvvPlaceholder": "3-4 digits",
+      "saveCard": "Remember this card for future use",
+      "billingAddress": "Billing Address",
+      "billingAddressPlaceholder": "E.g: 123 Main St",
+      "total": "Total",
+      "discounts": "Discount(s)",
+      "paymentTotal": "Payment Total:",
+      "reminder": "Remember:",
+      "reminderText": "Trips over 30 minutes will generate extra costs",
+      "finalizePayment": "Finalize Payment",
+      "termsText": "By completing the purchase, you accept our",
+      "termsOfUse": "terms of use",
+      "privacyPolicy": "Privacy Policy",
+      "errors": {
+        "card": "Enter the 16 digits of your card (numbers only).",
+        "expiry": "Use MM/YY with a valid month and a date that has not expired.",
+        "cvv": "CVV must be 3 or 4 digits.",
+        "address": "Enter your billing address."
+      }
+    }
+  },
+  "home": {
+    "welcome": "Welcome to WeRide",
+    "subtitle": "Your electric micromobility platform",
+    "hero": {
+      "startRiding": "Start Riding"
+    },
+    "features": {
+      "title": "Our Services",
+      "scooters": {
+        "title": "Electric Scooters",
+        "description": "Rent electric scooters for short trips around the city"
+      },
+      "bikes": {
+        "title": "E-Bikes",
+        "description": "Electric bikes for longer distances and exercise"
+      },
+      "schedule": {
+        "title": "Schedule Unlock",
+        "description": "Schedule your vehicle unlock in advance"
+      },
+      "status": {
+        "title": "Unlock Status",
+        "description": "Monitor your vehicle's unlock status in real-time"
+      },
+      "garage": {
+        "title": "Vehicle Garage",
+        "description": "Browse and select from our fleet of vehicles"
+      },
+      "trips": {
+        "title": "My Trips",
+        "description": "View your trip history and active rides"
+      },
+      "plans": {
+        "title": "Membership Plans",
+        "description": "Choose the plan that fits your needs"
+      },
+      "profile": {
+        "title": "My Profile",
+        "description": "Manage your account and preferences"
+      }
+    },
+    "quickActions": "Quick Actions",
+    "actions": {
+      "checkStatus": "Check Unlock Status",
+      "schedule": "Schedule Unlock",
+      "viewBookings": "View Bookings"
+    },
+    "cta": {
+      "title": "Ready to ride?",
+      "description": "Find a vehicle near you and start your journey"
+    },
+    "activeBooking": {
+      "active": "Active",
+      "bookingId": "Booking",
+      "remaining": "Time remaining",
+      "viewDetails": "View details",
+      "pending": "Pending",
+      "vehicle": "Vehicle",
+      "loadingVehicle": "Loading…"
+    },
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light mode",
+      "dark": "Dark mode"
+    },
+    "errors": {
+      "network": "Connection error. Please check your internet.",
+      "timeout": "Request timed out. Please try again.",
+      "unknown": "An unexpected error occurred.",
+      "maxRetries": "Maximum retry attempts reached.",
+      "retry": "Retry"
+    }
+  },
+  "errors": {
+    "generic": "An error has occurred. Please try again.",
+    "network": "Connection error. Check your internet connection.",
+    "notFound": "The requested resource was not found.",
+    "unauthorized": "You are not authorized to perform this action.",
+    "serverError": "Server error. Please try again later.",
+    "invalidCode": "Incorrect code",
+    "loginError": "Login error"
+  },
+  "validation": {
+    "required": "This field is required",
+    "email": "Enter a valid email",
+    "minLength": "Must have at least {{min}} characters",
+    "maxLength": "Cannot have more than {{max}} characters",
+    "pattern": "The format is not valid",
+    "min": "Minimum value is {{min}}",
+    "max": "Maximum value is {{max}}"
+  },
+  "legal": {
+    "updated": "Last updated: October 2026",
+    "terms": {
+      "title": "Terms of use",
+      "use": {
+        "title": "1. Use of the service",
+        "body": "WeRide offers rentals of electric micromobility vehicles. By using the app you agree to use the service responsibly and to follow traffic rules and local signage."
+      },
+      "account": {
+        "title": "2. Your account",
+        "body": "You are responsible for your account information and for keeping your password private. Tell us if you suspect unauthorized use."
+      },
+      "rides": {
+        "title": "3. Bookings and rides",
+        "body": "Each booking is tied to a vehicle and a station. A ride starts when you unlock the vehicle and set your destination, and ends when you finish it in the app. Changing the destination during a ride may carry a fee."
+      },
+      "payments": {
+        "title": "4. Payments",
+        "body": "A ride's amount depends on the vehicle's per-minute rate and the actual duration. Amounts shown before the ride are estimates."
+      },
+      "liability": {
+        "title": "5. Liability",
+        "body": "You must return the vehicle in good condition and report any problem through the app. WeRide is not liable for misuse of the service."
+      }
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "data": {
+        "title": "1. Data we collect",
+        "body": "We collect your account data (email and profile), your bookings and rides, and the location needed to show nearby vehicles and record your ride route."
+      },
+      "purpose": {
+        "title": "2. How we use it",
+        "body": "We use your data to provide the service, calculate ride costs, show your history and improve the app."
+      },
+      "sharing": {
+        "title": "3. Who we share it with",
+        "body": "We do not sell your data. It is only shared with providers needed to run the service, such as maps and hosting."
+      },
+      "rights": {
+        "title": "4. Your rights",
+        "body": "You can view and edit your profile in the app and request deletion of your account from Settings."
+      }
+    }
+  },
+  "vehicleStatus": {
+    "title": "Vehicle unlock status",
+    "subtitle": "Monitor your vehicle's unlock status in real time",
+    "connectionError": "Connection error",
+    "fetchProblem": "There was a problem getting the vehicle status",
+    "currentStatus": "Current status",
+    "refresh": "Refresh",
+    "you": "You",
+    "vehicleId": "Vehicle ID",
+    "brandModel": "Brand and model",
+    "plate": "Plate",
+    "battery": "Battery",
+    "bookingInfo": "Booking information",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "elapsed": "Elapsed time",
+    "remaining": "Time remaining",
+    "bookingStatus": "Booking status",
+    "goToTrip": "Go to the trip to finish",
+    "unlock": "Unlock vehicle",
+    "recentActivity": "Recent activity",
+    "noActivity": "No recent activity",
+    "loading": "Loading vehicle status...",
+    "noTrip": "You don't have a trip in progress right now. Perhaps you'd like to...",
+    "bookNow": "Book a vehicle now",
+    "schedule": "Schedule a booking",
+    "history": "Trip history",
+    "copyright": "© 2026 WeRide. All rights reserved.",
+    "unlockFetchError": "Connection error while getting the unlock status",
+    "loadError": "Error loading the vehicle status",
+    "timeUp": "Time is up",
+    "activity": {
+      "unlocked": "Vehicle unlocked successfully",
+      "requested": "Unlock request started",
+      "failed": "Unlock failed - retry attempted",
+      "booking": "Booking"
+    },
+    "states": {
+      "unlocked": "Unlocked",
+      "locked": "Locked",
+      "pending": "In progress",
+      "error": "Error",
+      "unknown": "Unknown"
+    },
+    "ago": {
+      "now": "Just now",
+      "minutes": "{{count}} min ago",
+      "hours": "{{count}} h ago",
+      "days": "{{count}} d ago"
+    }
+  }
+}
