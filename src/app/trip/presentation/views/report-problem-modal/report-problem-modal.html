@@ -1,69 +1,198 @@
-<div class="report-problem-modal">
-  <div class="modal-header">
-    <h2 mat-dialog-title>{{ 'trip.reportProblem.title' | translate }}</h2>
-    <button mat-icon-button (click)="onClose()" [disabled]="saving" [attr.aria-label]="'common.close' | translate" class="close-button">
-      <mat-icon>close</mat-icon>
-    </button>
-  </div>
-
-  <div mat-dialog-content class="modal-content">
-    <div *ngIf="submitted" role="status">
-      <p>{{ 'trip.reportProblem.success' | translate }}</p>
-      <p *ngIf="submitted.chargeWaived">{{ 'trip.reportProblem.chargeWaived' | translate }}</p>
+<section class="rp" [class.rp-done]="submitted" aria-labelledby="rp-title">
+  <header class="rp-head">
+    <div class="rp-title-row">
+      <h2 id="rp-title" mat-dialog-title class="rp-title">{{ 'trip.reportProblem.title' | translate }}</h2>
+      <button type="button" class="rp-icon-btn" (click)="onClose()" [disabled]="saving" [attr.aria-label]="'common.close' | translate">
+        <mat-icon>close</mat-icon>
+      </button>
     </div>
-    <p *ngIf="error" role="alert">{{ error }}</p>
-    <div *ngIf="!submitted" class="content-grid">
-      <div class="form-section">
-        <h3 class="section-title">{{ 'trip.reportProblem.category' | translate }}</h3>
-        <div class="categories-grid">
-          <div
-            *ngFor="let category of categories"
-            class="category-item"
-          >
-            <mat-checkbox
-              [disabled]="saving"
-              [checked]="isCategorySelected(category.key)"
-              (change)="toggleCategory(category.key)"
-            >
-              {{ category.label | translate }}
-            </mat-checkbox>
-          </div>
-        </div>
 
-        <h3 class="section-title">{{ 'trip.reportProblem.description' | translate }}</h3>
-        <mat-form-field appearance="outline" class="full-width">
-          <textarea
-            matInput
-            [(ngModel)]="description"
-            [placeholder]="'trip.reportProblem.descriptionPlaceholder' | translate"
-            maxlength="2000"
-            [disabled]="saving"
-            (ngModelChange)="error = ''"
-            rows="4"
-            class="description-textarea"
-          ></textarea>
-        </mat-form-field>
-        <label for="problem-photo">{{ 'trip.reportProblem.photo' | translate }}</label>
-        <input id="problem-photo" type="file" accept="image/jpeg,image/png,image/webp" [disabled]="saving || photoLoading" (change)="onPhotoSelected($event)" />
-        <img *ngIf="photo" [src]="photo" [alt]="'trip.reportProblem.photo' | translate" style="max-width:100%;max-height:180px" />
+    <div class="rp-vehicle">
+      <img [src]="vehicle.image" [alt]="vehicle.brand + ' ' + vehicle.model" class="rp-vehicle-img" />
+      <div class="rp-vehicle-text">
+        <p class="rp-vehicle-name">{{ vehicle.brand }} {{ vehicle.model }}</p>
+        <p class="rp-vehicle-meta">
+          {{ vehicleTypeKey | translate }}
+          @if (vehicle.licensePlate) { <span aria-hidden="true">·</span> {{ vehicle.licensePlate }} }
+        </p>
       </div>
+      <span class="rp-battery" [class.low]="vehicle.battery < 20">
+        <mat-icon aria-hidden="true">{{ vehicle.battery < 20 ? 'battery_alert' : 'battery_5_bar' }}</mat-icon>
+        <span class="sr-only">{{ 'trip.vehicleInfo.battery' | translate }}</span>
+        {{ vehicle.battery }}%
+      </span>
+    </div>
 
-      <div class="vehicle-card">
-        <img [src]="vehicle.image" [alt]="vehicle.brand + ' ' + vehicle.model" class="vehicle-image" />
-        <div class="vehicle-info">
-          <p class="vehicle-type">{{ vehicle.type }}</p>
-          <p class="vehicle-id">ID: {{ vehicle.id }}</p>
-          <p class="vehicle-battery">{{ 'trip.vehicleInfo.battery' | translate }}: {{ vehicle.battery }}%</p>
-          <p class="vehicle-brand">{{ 'trip.vehicleInfo.brand' | translate }}: {{ vehicle.brand }} {{ vehicle.model }}</p>
+    @if (!submitted) {
+      <ol class="rp-progress">
+        @for (label of steps; track label; let i = $index) {
+          <li>
+            <button type="button" class="rp-progress-step"
+              [class.is-done]="i < step" [class.is-current]="i === step"
+              [disabled]="saving || !canReach(i) || (i > step && i !== step + 1)"
+              [attr.aria-current]="i === step ? 'step' : null"
+              (click)="goTo(i)">
+              <span class="rp-progress-bar" aria-hidden="true"></span>
+              <span class="rp-progress-label">{{ label | translate }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    }
+  </header>
+
+  <div mat-dialog-content class="rp-body">
+    <div class="rp-step">
+      @if (submitted) {
+        <div class="rp-success" role="status">
+          <svg class="rp-check" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" />
+            <path d="M20 33.5 28.5 42 45 24" />
+          </svg>
+          <h2 tabindex="-1">{{ 'trip.reportProblem.successTitle' | translate }}</h2>
+          <p>{{ 'trip.reportProblem.successText' | translate }}</p>
+          @if (submitted.chargeWaived) {
+            <p class="rp-waived"><mat-icon aria-hidden="true">savings</mat-icon>{{ 'trip.reportProblem.chargeWaived' | translate }}</p>
+          }
         </div>
-      </div>
+      } @else {
+        @switch (step) {
+          @case (0) {
+            <h3 #stepHeading tabindex="-1" class="rp-step-title">{{ 'trip.reportProblem.whatTitle' | translate }}</h3>
+            <p class="rp-step-hint">{{ 'trip.reportProblem.whatHint' | translate }}</p>
+            <div class="rp-tiles" role="group" [attr.aria-label]="'trip.reportProblem.whatTitle' | translate">
+              @for (category of categories; track category.key) {
+                <button type="button" class="rp-tile" role="checkbox"
+                  [class.is-on]="isCategorySelected(category.key)"
+                  [attr.aria-checked]="isCategorySelected(category.key)"
+                  (click)="toggleCategory(category.key)">
+                  <span class="rp-tile-icon"><mat-icon aria-hidden="true">{{ category.icon }}</mat-icon></span>
+                  <span class="rp-tile-label">{{ category.label | translate }}</span>
+                  <span class="rp-tile-check" aria-hidden="true"><mat-icon>check</mat-icon></span>
+                </button>
+              }
+            </div>
+            @if (safetyRisk) {
+              <div class="rp-safety" role="status">
+                <mat-icon aria-hidden="true">warning</mat-icon>
+                <div>
+                  <p class="rp-safety-title">{{ 'trip.reportProblem.safetyTitle' | translate }}</p>
+                  <p>{{ 'trip.reportProblem.safetyText' | translate }}</p>
+                </div>
+              </div>
+            }
+          }
+
+          @case (1) {
+            <h3 #stepHeading tabindex="-1" class="rp-step-title">{{ 'trip.reportProblem.detailsTitle' | translate }}</h3>
+            <div class="rp-field">
+              <div class="rp-field-head">
+                <label for="rp-description">{{ 'trip.reportProblem.descriptionLabel' | translate }}</label>
+                <span class="rp-field-tag" [class.required]="selectedCategories.includes('other')">
+                  {{ (selectedCategories.includes('other') ? 'trip.reportProblem.descriptionRequired' : 'trip.reportProblem.descriptionOptional') | translate }}
+                </span>
+              </div>
+              <textarea id="rp-description" class="rp-textarea" rows="4"
+                [(ngModel)]="description" (ngModelChange)="error = ''"
+                [maxlength]="maxDescription" [disabled]="saving"
+                [placeholder]="'trip.reportProblem.descriptionPlaceholder' | translate"
+                aria-describedby="rp-description-count"></textarea>
+              <p id="rp-description-count" class="rp-count" [class.near]="description.length > maxDescription - 200">
+                {{ description.length }} / {{ maxDescription }}
+              </p>
+            </div>
+
+            <div class="rp-field">
+              <div class="rp-field-head">
+                <span id="rp-photo-label">{{ 'trip.reportProblem.photoTitle' | translate }}</span>
+                <span class="rp-field-tag">{{ 'trip.reportProblem.descriptionOptional' | translate }}</span>
+              </div>
+              <input #photoInput id="rp-photo" type="file" class="sr-only" tabindex="-1"
+                accept="image/jpeg,image/png,image/webp" (change)="onPhotoSelected($event)" />
+              @if (photo) {
+                <figure class="rp-photo">
+                  <img [src]="photo" [alt]="'trip.reportProblem.photoTitle' | translate" />
+                  <figcaption>
+                    <span class="rp-photo-name">{{ photoName }}</span>
+                    <button type="button" class="rp-link" (click)="removePhoto()" [disabled]="saving">
+                      <mat-icon aria-hidden="true">delete</mat-icon>{{ 'trip.reportProblem.photoRemove' | translate }}
+                    </button>
+                  </figcaption>
+                </figure>
+              } @else {
+                <button type="button" class="rp-drop" aria-labelledby="rp-photo-label rp-drop-text"
+                  [class.is-dragging]="dragging" [disabled]="saving || photoLoading"
+                  (click)="pickPhoto()" (dragover)="onDragOver($event)" (dragleave)="dragging = false" (drop)="onDrop($event)">
+                  <mat-icon aria-hidden="true">{{ photoLoading ? 'hourglass_top' : 'add_a_photo' }}</mat-icon>
+                  <span id="rp-drop-text" class="rp-drop-text">
+                    {{ (photoLoading ? 'trip.reportProblem.photoReading' : 'trip.reportProblem.photoDrop') | translate }}
+                  </span>
+                  <span class="rp-drop-hint">{{ 'trip.reportProblem.photoHint' | translate }}</span>
+                </button>
+              }
+            </div>
+          }
+
+          @case (2) {
+            <h3 #stepHeading tabindex="-1" class="rp-step-title">{{ 'trip.reportProblem.reviewTitle' | translate }}</h3>
+            <dl class="rp-summary">
+              <div class="rp-summary-row">
+                <dt>{{ 'trip.reportProblem.reviewProblems' | translate }}</dt>
+                <dd>
+                  <ul class="rp-chips">
+                    @for (category of selected; track category.key) {
+                      <li class="rp-chip" [class.safety]="category.safety">
+                        <mat-icon aria-hidden="true">{{ category.icon }}</mat-icon>{{ category.label | translate }}
+                      </li>
+                    }
+                  </ul>
+                </dd>
+                <button type="button" class="rp-link" (click)="goTo(0)" [disabled]="saving">{{ 'trip.reportProblem.edit' | translate }}</button>
+              </div>
+              <div class="rp-summary-row">
+                <dt>{{ 'trip.reportProblem.reviewDescription' | translate }}</dt>
+                <dd [class.muted]="!description.trim()">{{ description.trim() || ('trip.reportProblem.reviewNoDescription' | translate) }}</dd>
+                <button type="button" class="rp-link" (click)="goTo(1)" [disabled]="saving">{{ 'trip.reportProblem.edit' | translate }}</button>
+              </div>
+              <div class="rp-summary-row">
+                <dt>{{ 'trip.reportProblem.reviewPhoto' | translate }}</dt>
+                <dd>
+                  @if (photo) { <img class="rp-summary-photo" [src]="photo" [alt]="'trip.reportProblem.photoTitle' | translate" /> }
+                  @else { <span class="muted">{{ 'trip.reportProblem.reviewNoPhoto' | translate }}</span> }
+                </dd>
+                <button type="button" class="rp-link" (click)="goTo(1)" [disabled]="saving">{{ 'trip.reportProblem.edit' | translate }}</button>
+              </div>
+            </dl>
+          }
+        }
+      }
+
+      @if (error) {
+        <p class="rp-error" role="alert"><mat-icon aria-hidden="true">error</mat-icon>{{ error }}</p>
+      }
     </div>
   </div>
 
-  <div mat-dialog-actions class="modal-actions">
-    <button *ngIf="!submitted" mat-raised-button (click)="onSubmit()" [disabled]="!canSubmit()" class="submit-button">
-      {{ (saving ? 'trip.reportProblem.saving' : 'trip.reportProblem.submit') | translate }}
-    </button>
-    <button *ngIf="submitted" mat-raised-button (click)="onClose()">{{ 'common.close' | translate }}</button>
-  </div>
-</div>
+  <footer mat-dialog-actions class="rp-foot">
+    @if (submitted) {
+      <button type="button" class="rp-btn rp-btn-primary rp-btn-wide" (click)="onClose()">{{ 'common.close' | translate }}</button>
+    } @else {
+      @if (step > 0) {
+        <button type="button" class="rp-btn rp-btn-ghost" (click)="back()" [disabled]="saving">
+          <mat-icon aria-hidden="true">arrow_back</mat-icon>{{ 'trip.reportProblem.back' | translate }}
+        </button>
+      }
+      <span class="rp-foot-count">{{ 'trip.reportProblem.stepOf' | translate: { current: step + 1, total: steps.length } }}</span>
+      @if (step < 2) {
+        <button type="button" class="rp-btn rp-btn-primary" (click)="next()" [disabled]="!canAdvance()">
+          {{ 'trip.reportProblem.next' | translate }}<mat-icon aria-hidden="true">arrow_forward</mat-icon>
+        </button>
+      } @else {
+        <button type="button" class="rp-btn rp-btn-primary" (click)="onSubmit()" [disabled]="!canSubmit()" [attr.aria-busy]="saving">
+          @if (saving) { <span class="rp-spinner" aria-hidden="true"></span> }
+          {{ (saving ? 'trip.reportProblem.saving' : 'trip.reportProblem.submit') | translate }}
+        </button>
+      }
+    }
+  </footer>
+</section>

@@ -14,19 +14,6 @@
     <span class="status-text">{{ 'trip.live.inProgress' | translate }}</span>
   </div>
 
-  <div class="simulation-controls">
-    @if (simulating()) {
-      <div class="simulation-progress"><strong>{{ 'trip.simulation.riding' | translate }}</strong><span>{{ (simulationProgress() * 100) | number:'1.0-0' }}%</span></div>
-      <progress [value]="simulationProgress()" max="1" [attr.aria-label]="'trip.simulation.progress' | translate"></progress>
-      <button class="cancel-simulation-button" type="button" (click)="onCancelSimulation.emit()">{{ 'trip.simulation.cancel' | translate }}</button>
-    } @else {
-      <button type="button" class="simulate-trip-button" [disabled]="busy()" [attr.aria-busy]="busy()" (click)="simulateTrip()">
-        {{ (busy() ? 'trip.simulation.saving' : completionFailed() ? 'trip.simulation.retry' : 'trip.simulation.start') | translate }}
-      </button>
-    }
-    <p class="simulation-hint">{{ 'trip.simulation.hint' | translate }}</p>
-    @if (completionFailed()) { <p class="save-error" role="alert">{{ 'trip.simulation.saveError' | translate }}</p> }
-  </div>
   <div class="vehicle-trip-info">
     <div class="vehicle-trip-header">
       <img [src]="currentVehicle()!.image" [alt]="currentVehicle()!.brand" class="vehicle-trip-image">
@@ -101,6 +88,19 @@
       {{ 'booking.destination.change' | translate }}
     </button>
 
+  </div>
+  <div class="simulation-controls">
+    @if (simulating()) {
+      <div class="simulation-progress"><strong>{{ 'trip.simulation.riding' | translate }}</strong><span>{{ (simulationProgress() * 100) | number:'1.0-0' }}%</span></div>
+      <progress [value]="simulationProgress()" max="1" [attr.aria-label]="'trip.simulation.progress' | translate"></progress>
+      <button class="cancel-simulation-button" type="button" (click)="onCancelSimulation.emit()">{{ 'trip.simulation.cancel' | translate }}</button>
+    } @else {
+      <button type="button" class="simulate-trip-button" [disabled]="busy()" [attr.aria-busy]="busy()" (click)="simulateTrip()">
+        {{ (busy() ? 'trip.simulation.saving' : completionFailed() ? 'trip.simulation.retry' : 'trip.simulation.start') | translate }}
+      </button>
+    }
+    <p class="simulation-hint">{{ 'trip.simulation.hint' | translate }}</p>
+    @if (completionFailed()) { <p class="save-error" role="alert">{{ 'trip.simulation.saveError' | translate }}</p> }
   </div>
 </div>
 }
