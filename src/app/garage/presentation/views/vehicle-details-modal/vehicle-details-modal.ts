@@ -1,10 +1,10 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatChipsModule } from '@angular/material/chips';
 import { CommonModule } from '@angular/common';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Vehicle, hasCriticalBattery } from '../../../domain/model/vehicle.model';
 
 @Component({
@@ -22,6 +22,12 @@ import { Vehicle, hasCriticalBattery } from '../../../domain/model/vehicle.model
   styleUrl: './vehicle-details-modal.css'
 })
 export class VehicleDetailsModal {
+  private translate = inject(TranslateService);
+  getFeatureLabel(feature: string): string {
+    const key = 'garage.featureLabels.' + feature.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    const label = this.translate.instant(key);
+    return label === key ? feature : label;
+  }
   get criticalBattery(): boolean { return hasCriticalBattery(this.vehicle); }
   constructor(
     public dialogRef: MatDialogRef<VehicleDetailsModal>,

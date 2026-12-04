@@ -19,6 +19,10 @@ export class ActiveTripPanel {
   estimatedDistance = input.required<number>();
   connectionError = input<boolean>(false);
   busy = input<boolean>(false);
+  simulating = input(false);
+  simulationProgress = input(0);
+  completionFailed = input(false);
+  onCancelSimulation = output<void>();
 
   onEndTrip = output<void>();
   onSimulateTrip = output<void>();
@@ -40,7 +44,7 @@ export class ActiveTripPanel {
   destinationLocation = computed(() => this.tripStore.destinationLocation());
 
   endTrip() {
-    this.onEndTrip.emit();
+    if (!this.busy()) this.onEndTrip.emit();
   }
 
   simulateTrip() {
@@ -52,10 +56,10 @@ export class ActiveTripPanel {
   }
 
   changeDestination() {
-    this.onChangeDestination.emit();
+    if (!this.busy()) this.onChangeDestination.emit();
   }
 
   reportProblem() {
-    this.onReportProblem.emit();
+    if (!this.busy()) this.onReportProblem.emit();
   }
 }

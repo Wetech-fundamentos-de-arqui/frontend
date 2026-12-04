@@ -413,3 +413,7 @@
     font-size: 13px;
   }
 }
+
+.trip-container { height: auto; padding: 0; overflow: visible; }
+.no-trip-card { margin: 0; }
+.no-trip-content { padding: 24px; }

@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-right: 6rem;
+  margin-right: 0;
 }
 
 .notification-btn {
@@ -57,6 +57,11 @@
 }
 
 @media (max-width: 768px) {
+  .header { padding: 0 12px; }
+  .left-section { gap: 0; }
+  .logo-container { margin-left: 0; }
+  .logo { height: 24px; }
+  .right-section { gap: 0; }
   .user-name-nav {
     display: none;
   }
@@ -148,6 +153,7 @@
 }
 
 .notification-icon {
+  color: white;
   flex-shrink: 0;
   width: 48px;
   height: 48px;

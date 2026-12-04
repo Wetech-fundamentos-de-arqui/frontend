@@ -1,5 +1,12 @@
 <div class="filters-container">
-  <h3>{{ 'garage.filters' | translate }}</h3>
+  <div class="filter-heading">
+    <button mat-button type="button" (click)="advancedOpen = !advancedOpen" [attr.aria-expanded]="advancedOpen" aria-controls="garage-advanced-filters">
+      <mat-icon>tune</mat-icon>{{ 'garage.filters' | translate }}
+      @if (activeCount) { <span class="filter-count">{{ activeCount }}</span> }
+      <mat-icon>{{ advancedOpen ? 'expand_less' : 'expand_more' }}</mat-icon>
+    </button>
+    @if (activeCount) { <button mat-button (click)="resetFilters()">{{ 'garage.clear' | translate }}</button> }
+  </div>
   <div class="filters">
     <mat-form-field appearance="outline">
       <mat-label>{{ 'garage.vehicleType' | translate }}</mat-label>
@@ -21,6 +28,8 @@
       </mat-select>
     </mat-form-field>
 
+  </div>
+  <div id="garage-advanced-filters" class="filters advanced-filters" [hidden]="!advancedOpen">
     <mat-form-field appearance="outline">
       <mat-label>{{ 'garage.brand' | translate }}</mat-label>
       <mat-select [(ngModel)]="brand" (selectionChange)="applyFilters()">
@@ -34,7 +43,7 @@
     <div class="slider-field">
       <span class="slider-label">
         {{ 'garage.priceRange' | translate }}:
-        <strong>$ {{ minPrice | number:'1.2-2' }} – $ {{ maxPrice | number:'1.2-2' }}</strong>
+        <strong>USD {{ minPrice | number:'1.2-2' }} – {{ maxPrice | number:'1.2-2' }}</strong>
       </span>
       <mat-slider [min]="priceBounds.min" [max]="priceBounds.max" step="0.05">
         <input matSliderStartThumb [(ngModel)]="minPrice" (change)="applyFilters(true)" [attr.aria-label]="'garage.minPrice' | translate">
@@ -60,10 +69,5 @@
       </mat-slider>
     </div>
 
-    <div class="filter-actions">
-      <button mat-button (click)="resetFilters()">
-        {{ 'garage.clear' | translate }}
-      </button>
-    </div>
   </div>
 </div>

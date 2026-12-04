@@ -8,6 +8,7 @@ describe('Recorded ride route', () => {
     const map = Object.create(TripMap.prototype) as any;
     map.activeBookingService = { getActiveBooking: () => ({ id: 'test-booking', userId: 'test-user' }) };
     map.isActiveTrip = () => true;
+    map.simulating = signal(false);
     map.routeBookingId = null;
     map.routeCoordinates = [];
     map.routeDistance = 0;

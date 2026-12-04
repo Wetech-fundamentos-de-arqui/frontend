@@ -49,7 +49,10 @@
     "plans": "Plans",
     "trip": "Trip",
     "bookings": "Bookings",
-    "user": "User"
+    "user": "User",
+    "menu": "Navigation menu",
+    "account": "My account",
+    "closeMenu": "Close menu"
   },
   "navbar": {
     "notifications": {
@@ -140,17 +143,17 @@
     "noResults": "No vehicles found with the applied filters.",
     "priceAndRating": "Price and Rating",
     "pricePerMinute": "Price per Minute",
-    "minPrice": "Min Price ($/min)",
-    "maxPrice": "Max Price ($/min)",
+    "minPrice": "Minimum price (USD/min)",
+    "maxPrice": "Maximum price (USD/min)",
     "loadingFavorites": "Loading favorites...",
     "filters": "Filters",
     "vehicleType": "Vehicle Type",
     "status": "Status",
     "brand": "Brand",
     "brandPlaceholder": "E.g: Xiaomi",
-    "minRating": "Min Rating",
+    "minRating": "Minimum rating",
     "minBattery": "Min battery",
-    "priceRange": "Price ($/min)",
+    "priceRange": "Price per minute",
     "allBrands": "All",
     "applyFilters": "Apply Filters",
     "clear": "Clear",
@@ -249,6 +252,36 @@
       "description": "Describe your problem:",
       "descriptionPlaceholder": "Optional description...",
       "submit": "Send report"
+    },
+    "resultsCount": "{{count}} vehicles found",
+    "featureLabels": {
+      "mobile_app": "Mobile App",
+      "led_lights": "LED Lights",
+      "lightweight": "Lightweight",
+      "21_gears": "21 Gears",
+      "quick_release": "Quick Release",
+      "anti_theft": "Anti-theft",
+      "cruise_control": "Cruise Control",
+      "aluminum_frame": "Aluminum Frame",
+      "24_gears": "24 Gears",
+      "disc_brakes": "Disc Brakes",
+      "led_display": "LED Display",
+      "app_control": "App Control",
+      "shock_absorption": "Shock Absorption",
+      "dual_brakes": "Dual Brakes",
+      "ipx4_waterproof": "IPX4 Waterproof",
+      "folding_design": "Folding Design",
+      "wide_deck": "Wide Deck",
+      "pneumatic_tires": "Pneumatic Tires",
+      "rear_suspension": "Rear Suspension",
+      "carbon_fork": "Carbon Fork",
+      "hydraulic_brakes": "Hydraulic Brakes",
+      "tubeless_ready": "Tubeless Ready",
+      "dual_motor": "Dual Motor",
+      "premium_design": "Premium Design",
+      "smart_display": "Smart Display",
+      "fast_charging": "Fast Charging",
+      "waterproof": "Waterproof"
     }
   },
   "user": {
@@ -687,6 +720,28 @@
       "changeFees": "Destination change fees",
       "total": "Total",
       "note": "To save it as a PDF, choose \"Save as PDF\" in the print dialog."
+    },
+    "simulation": {
+      "start": "Simulate and finish",
+      "riding": "Simulating ride…",
+      "saving": "Saving ride…",
+      "progress": "Simulated ride progress",
+      "cancel": "Cancel simulation",
+      "hint": "Watch the route on the map. On arrival, your ride will be saved to your history.",
+      "retry": "Retry saving",
+      "saveError": "Could not save. Your reservation is still active; you can retry.",
+      "noRoute": "Could not generate the simulated route."
+    },
+    "live": {
+      "title": "Active ride",
+      "inProgress": "Ride in progress",
+      "finish": "Finish",
+      "battery": "Battery",
+      "elapsed": "Elapsed time",
+      "remaining": "Remaining time",
+      "distance": "Estimated distance",
+      "origin": "Origin",
+      "destination": "Destination"
     }
   },
   "plans": {
@@ -734,7 +789,12 @@
         "cvv": "CVV must be 3 or 4 digits.",
         "address": "Enter your billing address."
       }
-    }
+    },
+    "subtitle": "Compare rates and choose how you ride.",
+    "details": "View benefits",
+    "hideDetails": "Hide benefits",
+    "popular": "Popular",
+    "empty": "No plans are available right now."
   },
   "home": {
     "welcome": "Welcome to WeRide",

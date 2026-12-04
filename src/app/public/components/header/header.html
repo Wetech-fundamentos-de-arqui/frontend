@@ -1,6 +1,6 @@
 <header class="header">
   <div class="left-section">
-    <button mat-icon-button (click)="toggleSidebar()" class="menu-btn">
+    <button mat-icon-button (click)="toggleSidebar()" class="menu-btn" [attr.aria-label]="'navigation.menu' | translate" [attr.aria-expanded]="sidebarExpanded" aria-controls="main-sidebar">
       <mat-icon>menu</mat-icon>
     </button>
     <div class="logo-container">
@@ -14,6 +14,7 @@
     <button
       mat-icon-button
       class="notification-btn"
+      [attr.aria-label]="'navbar.notifications.title' | translate"
       [class.has-unread]="unreadCount() > 0"
       [matMenuTriggerFor]="notificationMenu"
       (menuOpened)="onNotificationMenuOpened()"
@@ -29,7 +30,7 @@
       <span class="user-name-nav"
         >{{ username() || ('navigation.user' | translate) }}</span
       >
-      <button mat-icon-button [matMenuTriggerFor]="userMenu">
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" [attr.aria-label]="'navigation.account' | translate">
         <mat-icon>account_circle</mat-icon>
       </button>
     </div>
@@ -56,21 +57,11 @@
     >
       <div class="notification-content">
         <div class="notification-icon">
-          <img
-            src="/vehicles/scooter.png"
-            alt="notification icon"
-            class="notification-vehicle-icon"
-          />
+          <mat-icon aria-hidden="true">notifications_active</mat-icon>
         </div>
         <div class="notification-text">
           <div class="notification-title">{{ notification.title }}</div>
           <div class="notification-message">{{ notification.message }}</div>
-          @if (unlockCodeOf(notification); as code) {
-            <button mat-button type="button" (click)="copyUnlockCode(code, $event)">
-              <mat-icon>content_copy</mat-icon>
-              {{ 'booking.unlockCode.copy' | translate }}
-            </button>
-          }
           <div class="notification-time">
             {{ getNotificationTime(notification) }}
           </div>
@@ -80,6 +71,12 @@
         }
       </div>
     </button>
+    @if (unlockCodeOf(notification); as code) {
+      <button mat-menu-item type="button" (click)="copyUnlockCode(code, $event)">
+        <mat-icon>content_copy</mat-icon>
+        {{ 'booking.unlockCode.copy' | translate }}
+      </button>
+    }
     }
   </div>
   } @else {

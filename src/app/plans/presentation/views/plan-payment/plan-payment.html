@@ -95,15 +95,15 @@
     <div class="price-summary">
       <div class="price-row">
         <span>{{ 'plans.payment.total' | translate }} :</span>
-        <span class="price">$ {{ subtotal.toFixed(2) }}</span>
+        <span class="price">{{ selectedPlan?.currency || 'USD' }} {{ subtotal.toFixed(2) }}</span>
       </div>
       <div class="price-row discount-row">
         <span>{{ 'plans.payment.discounts' | translate }}:</span>
-        <span class="price">$ {{ discount.toFixed(2) }}</span>
+        <span class="price">{{ selectedPlan?.currency || 'USD' }} {{ discount.toFixed(2) }}</span>
       </div>
       <div class="price-row total-row">
         <span>{{ 'plans.payment.total' | translate }}:</span>
-        <span class="price total">$ {{ total.toFixed(2) }}</span>
+        <span class="price total">{{ selectedPlan?.currency || 'USD' }} {{ total.toFixed(2) }}</span>
       </div>
     </div>
 
@@ -114,7 +114,7 @@
 
     <div class="payment-total">
       <p class="payment-total-label">{{ 'plans.payment.paymentTotal' | translate }}</p>
-      <p class="payment-total-amount">$ {{ total.toFixed(2) }}</p>
+      <p class="payment-total-amount">{{ selectedPlan?.currency || 'USD' }} {{ total.toFixed(2) }}</p>
       <p class="payment-terms">
         {{ 'plans.payment.termsText' | translate }}
         <a routerLink="/terms">{{ 'plans.payment.termsOfUse' | translate }}</a> {{ 'common.and' | translate }}
@@ -127,7 +127,7 @@
       [disabled]="!isFormValid()"
       (click)="endPayment()"
     >
-      {{ 'plans.payment.finalizePayment' | translate }} $ {{ total.toFixed(2) }}
+      {{ 'plans.payment.finalizePayment' | translate }} {{ selectedPlan?.currency || 'USD' }} {{ total.toFixed(2) }}
     </button>
   </div>
 </div>

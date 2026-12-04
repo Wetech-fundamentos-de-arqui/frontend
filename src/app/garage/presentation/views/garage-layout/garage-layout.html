@@ -35,6 +35,7 @@
     </button>
   </div>
   } @if (!isLoading && !error) {
+  <p class="results-count" role="status">{{ 'garage.resultsCount' | translate:{count: filteredVehicles.length} }}</p>
   <div class="vehicle-grid">
     @for (vehicle of filteredVehicles; track vehicle.id) {
     <app-vehicle-card

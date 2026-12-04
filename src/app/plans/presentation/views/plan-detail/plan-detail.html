@@ -17,7 +17,7 @@
             <p><strong>{{ 'plans.duration' | translate }}:</strong> {{ getFormattedDuration(plan) }}</p>
             <p><strong>{{ 'plans.price' | translate }}:</strong> {{ getFormattedPrice(plan) }}</p>
             <p>
-              <strong>{{ 'plans.pricePerMinute' | translate }}:</strong> ${{ plan.pricePerMinute }}
+              <strong>{{ 'plans.pricePerMinute' | translate }}:</strong> {{ plan.currency || 'USD' }} {{ plan.pricePerMinute | number:'1.2-2' }}
             </p>
             <p><strong>{{ 'plans.discount' | translate }}:</strong> {{ plan.discountPercentage }}%</p>
             <p>

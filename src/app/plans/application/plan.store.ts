@@ -51,7 +51,7 @@ export class PlanStore {
     ).subscribe();
   }
 
-  selectPlan(plan: Plan): void {
+  selectPlan(plan: Plan | null): void {
     this.selectedPlanSubject.next(plan);
   }
 

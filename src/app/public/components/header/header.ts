@@ -1,4 +1,4 @@
-import { Component, Output, EventEmitter, inject, signal, OnInit, computed, DestroyRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, inject, signal, OnInit, computed, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timer } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -32,6 +32,7 @@ import { AuthService } from '../../../core/services/auth.service';
   styleUrl: './header.css'
 })
 export class HeaderComponent implements OnInit {
+  @Input() sidebarExpanded = false;
   @Output() sidebarToggle = new EventEmitter<void>();
 
   private notificationsApi = inject(NotificationsApiEndpoint);

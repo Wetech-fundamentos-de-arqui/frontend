@@ -1,8 +1,7 @@
-import { mapboxAccessToken } from './mapbox.local';
-
 export const environment = {
   production: true,
-  mapboxAccessToken,
+  // Pega aquí tu token público de Mapbox (pk.) antes de ejecutar o compilar.
+  mapboxAccessToken: '',
   apiUrl: '/api/v1',
   endpoints: {
     users: '/profiles',

@@ -26,7 +26,7 @@
 
       <div class="info-row">
         <span class="label">{{ 'garage.vehicle.price' | translate }}:</span>
-        <span class="value">${{ vehicle.pricePerMinute }}/min</span>
+        <span class="value">USD {{ vehicle.pricePerMinute | number:'1.2-2' }}/min</span>
       </div>
 
       <div class="info-row">
@@ -41,11 +41,13 @@
       </div>
       }
 
+      @if (vehicle.maxSpeed > 0) {
       <div class="info-row">
         <span class="label">{{ 'garage.vehicle.maxSpeed' | translate }}:</span>
         <span class="value">{{ vehicle.maxSpeed }} km/h</span>
       </div>
 
+      }
       @if (vehicle.range > 0) {
       <div class="info-row">
         <span class="label">{{ 'garage.vehicle.range' | translate }}:</span>
@@ -56,7 +58,7 @@
       <div class="features">
         <mat-chip-set>
           @for (feature of vehicle.features.slice(0, 3); track feature) {
-          <mat-chip>{{ feature }}</mat-chip>
+          <mat-chip>{{ getFeatureLabel(feature) }}</mat-chip>
           }
         </mat-chip-set>
       </div>

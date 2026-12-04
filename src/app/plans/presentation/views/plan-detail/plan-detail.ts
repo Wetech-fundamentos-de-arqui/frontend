@@ -59,7 +59,7 @@ export class PlanDetail implements OnInit {
 
 
   getFormattedPrice(plan: Plan): string {
-    return `${plan.currency === 'USD' ? '$' : plan.currency}${plan.price.toFixed(2)}`;
+    return new Intl.NumberFormat(this.translate.getCurrentLang() === 'en' ? 'en-US' : 'es-PE', { style: 'currency', currency: plan.currency || 'USD', currencyDisplay: 'code', minimumFractionDigits: 2 }).format(plan.price);
   }
 
   getFormattedDuration(plan: Plan): string {

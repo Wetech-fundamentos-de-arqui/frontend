@@ -1,37 +1,37 @@
-<div class="sidebar" [class.collapsed]="collapsed">
+<div id="main-sidebar" class="sidebar" [class.collapsed]="collapsed" [attr.inert]="collapsed ? '' : null">
   <div class="profile-section" *ngIf="!collapsed">
-    <button mat-icon-button>
+    <button mat-icon-button routerLink="/user" [attr.aria-label]="'navigation.profile' | translate">
       <mat-icon>account_circle</mat-icon>
     </button>
     <h3>{{ 'navigation.user' | translate }}</h3>
   </div>
 
-  <nav>
+  <nav [attr.aria-label]="'navigation.menu' | translate">
     <ul>
-      <li routerLink="/home" routerLinkActive="active">
+      <li><a routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">
         <mat-icon>dashboard</mat-icon>
         <span *ngIf="!collapsed">{{ 'navigation.home' | translate }}</span>
-      </li>
-      <li routerLink="/garage" routerLinkActive="active">
+      </a></li>
+      <li><a routerLink="/garage" routerLinkActive="active" ariaCurrentWhenActive="page">
         <mat-icon>garage</mat-icon>
         <span *ngIf="!collapsed">{{ 'navigation.garage' | translate }}</span>
-      </li>
-      <li routerLink="/plan" routerLinkActive="active">
+      </a></li>
+      <li><a routerLink="/plan" routerLinkActive="active" ariaCurrentWhenActive="page">
         <mat-icon>card_membership</mat-icon>
         <span *ngIf="!collapsed">{{ 'navigation.plans' | translate }}</span>
-      </li>
-      <li routerLink="/trip" routerLinkActive="active">
+      </a></li>
+      <li><a routerLink="/trip" routerLinkActive="active" ariaCurrentWhenActive="page">
         <mat-icon>luggage</mat-icon>
         <span *ngIf="!collapsed">{{ 'navigation.trip' | translate }}</span>
-      </li>
-      <li routerLink="/booking" routerLinkActive="active">
+      </a></li>
+      <li><a routerLink="/booking" routerLinkActive="active" ariaCurrentWhenActive="page">
         <mat-icon>book_online</mat-icon>
         <span *ngIf="!collapsed">{{ 'navigation.bookings' | translate }}</span>
-      </li>
-      <li routerLink="/user" routerLinkActive="active">
+      </a></li>
+      <li><a routerLink="/user" routerLinkActive="active" ariaCurrentWhenActive="page">
         <mat-icon>person</mat-icon>
         <span *ngIf="!collapsed">{{ 'navigation.profile' | translate }}</span>
-      </li>
+      </a></li>
     </ul>
   </nav>
 </div>

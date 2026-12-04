@@ -49,7 +49,10 @@
     "plans": "Planes",
     "trip": "Viaje",
     "bookings": "Reservas",
-    "user": "User"
+    "user": "Usuario",
+    "menu": "Menú de navegación",
+    "account": "Mi cuenta",
+    "closeMenu": "Cerrar menú"
   },
   "navbar": {
     "notifications": {
@@ -140,17 +143,17 @@
     "noResults": "No se encontraron vehículos con los filtros aplicados.",
     "priceAndRating": "Precio y Valoración",
     "pricePerMinute": "Precio por Minuto",
-    "minPrice": "Precio Min ($/min)",
-    "maxPrice": "Precio Max ($/min)",
+    "minPrice": "Precio mínimo (USD/min)",
+    "maxPrice": "Precio máximo (USD/min)",
     "loadingFavorites": "Cargando favoritos...",
     "filters": "Filtros",
     "vehicleType": "Tipo de Vehículo",
     "status": "Estado",
     "brand": "Marca",
     "brandPlaceholder": "Ej: Xiaomi",
-    "minRating": "Rating Mínimo",
+    "minRating": "Valoración mínima",
     "minBattery": "Batería mínima",
-    "priceRange": "Precio ($/min)",
+    "priceRange": "Precio por minuto",
     "allBrands": "Todas",
     "applyFilters": "Aplicar Filtros",
     "clear": "Limpiar",
@@ -193,7 +196,7 @@
     "vehicle": {
       "status": "Estado",
       "price": "Precio",
-      "rating": "Rating",
+      "rating": "Valoración",
       "battery": "Batería",
       "criticalBattery": "Batería crítica (menos del 15 %). No se puede reservar este vehículo.",
       "maxSpeed": "Velocidad Máx",
@@ -249,6 +252,36 @@
       "description": "Descríbenos tu problema:",
       "descriptionPlaceholder": "Descripción opcional...",
       "submit": "Enviar reporte"
+    },
+    "resultsCount": "{{count}} vehículos encontrados",
+    "featureLabels": {
+      "mobile_app": "Aplicación móvil",
+      "led_lights": "Luces LED",
+      "lightweight": "Ligera",
+      "21_gears": "21 velocidades",
+      "quick_release": "Desmontaje rápido",
+      "anti_theft": "Antirrobo",
+      "cruise_control": "Control de crucero",
+      "aluminum_frame": "Marco de aluminio",
+      "24_gears": "24 velocidades",
+      "disc_brakes": "Frenos de disco",
+      "led_display": "Pantalla LED",
+      "app_control": "Control desde la app",
+      "shock_absorption": "Amortiguación",
+      "dual_brakes": "Frenos dobles",
+      "ipx4_waterproof": "Resistencia al agua IPX4",
+      "folding_design": "Diseño plegable",
+      "wide_deck": "Plataforma amplia",
+      "pneumatic_tires": "Neumáticos con aire",
+      "rear_suspension": "Suspensión trasera",
+      "carbon_fork": "Horquilla de carbono",
+      "hydraulic_brakes": "Frenos hidráulicos",
+      "tubeless_ready": "Compatible con neumáticos sin cámara",
+      "dual_motor": "Motor doble",
+      "premium_design": "Diseño prémium",
+      "smart_display": "Pantalla inteligente",
+      "fast_charging": "Carga rápida",
+      "waterproof": "Resistente al agua"
     }
   },
   "user": {
@@ -687,6 +720,28 @@
       "changeFees": "Cargos por cambio de destino",
       "total": "Total",
       "note": "Para guardarlo como PDF, elige «Guardar como PDF» en el diálogo de impresión."
+    },
+    "simulation": {
+      "start": "Simular y finalizar",
+      "riding": "Simulando recorrido…",
+      "saving": "Guardando viaje…",
+      "progress": "Progreso del recorrido simulado",
+      "cancel": "Cancelar simulación",
+      "hint": "Verás el recorrido en el mapa. Al llegar al destino, el viaje se guardará en tu historial.",
+      "retry": "Reintentar guardado",
+      "saveError": "No se pudo guardar. Tu reserva sigue activa; puedes reintentar.",
+      "noRoute": "No se pudo generar el recorrido simulado."
+    },
+    "live": {
+      "title": "Viaje en curso",
+      "inProgress": "Viaje en progreso",
+      "finish": "Finalizar",
+      "battery": "Batería",
+      "elapsed": "Tiempo transcurrido",
+      "remaining": "Tiempo restante",
+      "distance": "Distancia estimada",
+      "origin": "Origen",
+      "destination": "Destino"
     }
   },
   "plans": {
@@ -734,7 +789,12 @@
         "cvv": "El CVV debe tener 3 o 4 dígitos.",
         "address": "Ingresa tu dirección de facturación."
       }
-    }
+    },
+    "subtitle": "Compara las tarifas y elige cómo moverte.",
+    "details": "Ver beneficios",
+    "hideDetails": "Ocultar beneficios",
+    "popular": "Popular",
+    "empty": "No hay planes disponibles por ahora."
   },
   "home": {
     "welcome": "Bienvenido a WeRide",

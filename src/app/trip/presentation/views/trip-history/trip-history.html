@@ -51,7 +51,7 @@
         <dt>{{ 'trip.history.averageSpeed' | translate }}</dt>
         <dd>{{ trip.averageSpeed == null ? '—' : (trip.averageSpeed | number:'1.0-1') }} km/h</dd>
         <dt>{{ 'trip.history.cost' | translate }}</dt>
-        <dd>{{ trip.finalCost == null ? '—' : (trip.finalCost | currency:'USD') }}</dd>
+        <dd>{{ trip.finalCost == null ? '—' : (trip.finalCost | currency:'USD':'code':'1.2-2') }}</dd>
         <dt>{{ 'trip.tripId' | translate }}</dt>
         <dd class="trip-id">{{ trip.id }}</dd>
         <dt>{{ 'trip.history.route' | translate }}</dt>
@@ -82,7 +82,7 @@
           </div>
           <div>
             <dt>{{ 'trip.history.cost' | translate }}</dt>
-            <dd class="cost">{{ trip.finalCost == null ? '—' : (trip.finalCost | currency:'USD') }}</dd>
+            <dd class="cost">{{ trip.finalCost == null ? '—' : (trip.finalCost | currency:'USD':'code':'1.2-2') }}</dd>
           </div>
         </dl>
         <p class="trip-id">{{ 'trip.tripId' | translate }}: {{ trip.id }}</p>
@@ -109,9 +109,9 @@
         <tr><th>{{ 'trip.dateAndTime' | translate }}</th><td>{{ formatDate(r.startedAt) }} → {{ formatDate(r.endedAt) }}</td></tr>
         <tr><th>{{ 'trip.tripDuration' | translate }}</th><td>{{ r.duration ?? '—' }} min</td></tr>
         <tr><th>{{ 'trip.distanceTraveled' | translate }}</th><td>{{ r.distance ?? '—' }} km</td></tr>
-        <tr><th>{{ 'trip.receipt.tripCost' | translate }}</th><td>{{ baseCost(r) == null ? '—' : (baseCost(r) | currency:'USD') }}</td></tr>
-        <tr><th>{{ 'trip.receipt.changeFees' | translate }}</th><td>{{ (r.destinationChangeFees ?? 0) | currency:'USD' }}</td></tr>
-        <tr class="total"><th>{{ 'trip.receipt.total' | translate }}</th><td>{{ r.finalCost == null ? '—' : (r.finalCost | currency:'USD') }}</td></tr>
+        <tr><th>{{ 'trip.receipt.tripCost' | translate }}</th><td>{{ baseCost(r) == null ? '—' : (baseCost(r) | currency:'USD':'code':'1.2-2') }}</td></tr>
+        <tr><th>{{ 'trip.receipt.changeFees' | translate }}</th><td>{{ (r.destinationChangeFees ?? 0) | currency:'USD':'code':'1.2-2' }}</td></tr>
+        <tr class="total"><th>{{ 'trip.receipt.total' | translate }}</th><td>{{ r.finalCost == null ? '—' : (r.finalCost | currency:'USD':'code':'1.2-2') }}</td></tr>
       </table>
       <p>{{ 'trip.receipt.note' | translate }}</p>
     </section>

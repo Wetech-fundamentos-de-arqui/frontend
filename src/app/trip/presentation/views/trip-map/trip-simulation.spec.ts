@@ -95,5 +95,83 @@ describe('Trip simulation completion', () => {
     retried.flush({ ...resource, ...metrics, status: 'completed', finalCost: 4 });
     await retry;
     expect(active.clearActiveBooking).toHaveBeenCalledTimes(1);
+    expect(component.simulationPoints()).toEqual([]);
+  });
+
+  function animationDriver(reducedMotion = false) {
+    let callback: FrameRequestCallback;
+    spyOn(window, 'matchMedia').and.returnValue({ matches: reducedMotion } as MediaQueryList);
+    const frames = spyOn(window, 'requestAnimationFrame').and.callFake(next => { callback = next; return 42; });
+    const cancelled = spyOn(window, 'cancelAnimationFrame');
+    return { step: (time: number) => callback(time), frames, cancelled };
+  }
+
+  it('animates the vehicle before saving and prevents double-click completion', async () => {
+    const driver = animationDriver();
+    const finishing = component.simulateTrip();
+    await component.simulateTrip();
+    http.expectNone('/api/v1/bookings/simulation-booking/complete');
+    driver.step(100);
+    driver.step(4100);
+    expect(component.simulationProgress()).toBe(0.5);
+    expect(component.simulationPosition()![0]).toBeCloseTo(-77.035, 5);
+    expect(component.simulationPosition()![1]).toBeCloseTo(-12.045, 5);
+    expect(component.simulationTrail().coordinates.length).toBeGreaterThan(2);
+    http.expectNone('/api/v1/bookings/simulation-booking/complete');
+    driver.step(8100);
+    await Promise.resolve();
+    const request = http.expectOne('/api/v1/bookings/simulation-booking/complete');
+    expect(request.request.body.routeSource).toBe('simulated');
+    expect(request.request.body.routeCoordinates.at(-1)).toEqual({ lat: -12.04, lng: -77.03 });
+    expect(active.clearActiveBooking).not.toHaveBeenCalled();
+    request.flush({ ...resource, ...request.request.body, status: 'completed' });
+    await finishing;
+    expect(active.clearActiveBooking).toHaveBeenCalledTimes(1);
+    expect(component.simulationPoints()).toEqual([]);
+  });
+
+  it('cancels the animation without completing or clearing the active reservation', async () => {
+    const driver = animationDriver();
+    const finishing = component.simulateTrip();
+    driver.step(0);
+    driver.step(3000);
+    component.cancelSimulation();
+    await finishing;
+    expect(driver.cancelled).toHaveBeenCalledWith(42);
+    expect(component.simulating()).toBeFalse();
+    expect(component.simulationPoints()).toEqual([]);
+    http.expectNone('/api/v1/bookings/simulation-booking/complete');
+    expect(active.clearActiveBooking).not.toHaveBeenCalled();
+  });
+
+  it('does not save a ride after navigating away during the animation', async () => {
+    const driver = animationDriver();
+    const finishing = component.simulateTrip();
+    driver.step(0);
+    fixture.destroy();
+    await finishing;
+    driver.step(9000);
+    http.expectNone('/api/v1/bookings/simulation-booking/complete');
+    expect(active.clearActiveBooking).not.toHaveBeenCalled();
+  });
+
+  it('respects reduced motion and retries a failed save without replaying the animation', async () => {
+    const driver = animationDriver(true);
+    const finishing = component.simulateTrip();
+    driver.step(0);
+    await Promise.resolve();
+    const request = http.expectOne('/api/v1/bookings/simulation-booking/complete');
+    const metrics = structuredClone(request.request.body);
+    request.flush({}, { status: 503, statusText: 'Service unavailable' });
+    await finishing;
+    expect(component.completionFailed()).toBeTrue();
+    expect(active.clearActiveBooking).not.toHaveBeenCalled();
+    const retry = component.simulateTrip();
+    const retried = http.expectOne('/api/v1/bookings/simulation-booking/complete');
+    expect(retried.request.body).toEqual(metrics);
+    expect(driver.frames).toHaveBeenCalledTimes(1);
+    retried.flush({ ...resource, ...metrics, status: 'completed' });
+    await retry;
+    expect(active.clearActiveBooking).toHaveBeenCalledTimes(1);
   });
 });

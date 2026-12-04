@@ -1,8 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatCardActions } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Plan } from '../../../domain/model/plan.entity';
@@ -14,13 +13,7 @@ import { Observable } from 'rxjs';
   standalone: true,
   imports: [
     CommonModule,
-    RouterModule,
     MatIconModule,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardContent,
-    MatCardActions,
     MatButtonModule,
     TranslateModule
   ],
@@ -40,8 +33,8 @@ export class PlanList implements OnInit {
     this.store.loadPlans();
   }
 
-  selectPlan(plan: Plan): void {
-    this.store.selectPlan(plan);
+  selectPlan(plan: Plan, collapse = false): void {
+    this.store.selectPlan(collapse ? null : plan);
   }
 
   getFormattedDuration(plan: Plan): string {
@@ -50,7 +43,7 @@ export class PlanList implements OnInit {
   }
 
   getFormattedPrice(plan: Plan): string {
-    return `$${plan.price.toFixed(2)}`;
+    return new Intl.NumberFormat(this.translate.getCurrentLang() === 'en' ? 'en-US' : 'es-PE', { style: 'currency', currency: plan.currency || 'USD', currencyDisplay: 'code', minimumFractionDigits: 2 }).format(plan.price);
   }
 
   onPayment(plan: Plan): void {

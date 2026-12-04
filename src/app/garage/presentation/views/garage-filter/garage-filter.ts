@@ -8,12 +8,14 @@ import {TranslateModule} from '@ngx-translate/core';
 import {VehicleFilter} from '../../../domain/model/vehicle-filter.model';
 import {Vehicle} from '../../../domain/model/vehicle.model';
 import {CommonModule} from '@angular/common';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-garage-filter',
   standalone: true,
   imports: [
     CommonModule,
+    MatIcon,
     MatFormField,
     MatLabel,
     FormsModule,
@@ -38,6 +40,11 @@ export class GarageFilter implements OnChanges {
   minRating = 0;
   minBattery = 0;
 
+  advancedOpen = false;
+  get activeCount(): number {
+    return [this.selectedType, this.selectedStatus, this.brand, this.minRating > 0, this.minBattery > 0,
+      this.minPrice > this.priceBounds.min, this.maxPrice < this.priceBounds.max].filter(Boolean).length;
+  }
   brands: string[] = [];
   priceBounds = { min: 0, max: 1 };
   minPrice = 0;

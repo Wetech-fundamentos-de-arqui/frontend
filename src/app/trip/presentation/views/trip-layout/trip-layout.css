@@ -1,0 +1,5 @@
+h1 { margin: 0 0 20px; color: #1f2937; }
+.trip-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; max-width: 1440px; margin: auto; }
+.trip-layout.active { grid-template-columns: minmax(0, 1fr); }
+.trip-layout > * { min-width: 0; }
+@media (max-width: 1099px) { .trip-layout { grid-template-columns: minmax(0, 1fr); } }

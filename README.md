@@ -10,7 +10,6 @@ Requisitos: Node.js compatible con Angular 20 y npm. El Dockerfile utiliza Node.
 git clone git@github.com:Wetech-fundamentos-de-arqui/frontend.git
 cd frontend
 npm ci
-$env:MAPBOX_PUBLIC_TOKEN = 'TU_TOKEN_PUBLICO_DE_MAPBOX'
 npm start
 ```
 
@@ -43,14 +42,13 @@ La compilación se genera en `dist/weride/browser`. Las pruebas usan Jasmine y K
 
 Los entornos de desarrollo y producción usan la ruta relativa `/api/v1`. En desarrollo la resuelve el proxy de Angular; en Docker, el proxy de Nginx. Para otro alojamiento debe configurarse un proxy equivalente hacia el Gateway.
 
-Mapbox utiliza un token público de navegador configurado mediante `MAPBOX_PUBLIC_TOKEN`. Los comandos `npm start`, `npm run build` y `npm test` generan automáticamente `src/environments/mapbox.local.ts`, excluido de Git. Si el archivo local ya existe y no se define otra variable, se conserva su configuración. Sin token se puede compilar y probar la aplicación; los mapas requieren configurarlo.
+La clave de Mapbox se configura directamente en la propiedad `mapboxAccessToken` de estos archivos:
 
-Para construir directamente una imagen Docker con el token del entorno:
+- `src/environments/environment.ts`: desarrollo con `npm start`.
+- `src/environments/environment.prod.ts`: compilación de producción y Docker.
 
-```powershell
-docker build --build-arg MAPBOX_PUBLIC_TOKEN=$env:MAPBOX_PUBLIC_TOKEN -t weride-frontend .
-```
+El campo `mapboxAccessToken` se entrega vacío (`''`). Después de clonar, pega tu token público propio de Mapbox, con prefijo `pk.`, en ambos archivos antes de ejecutar o compilar la aplicación. El token público se incluye en la aplicación del navegador; configura sus restricciones de dominio en Mapbox. Los tokens privados no se utilizan en el frontend.
 
-Antes de usar el perfil `web` de Compose se puede generar la configuración desde la carpeta `frontend` con `node scripts/configure-mapbox.mjs`. El token público se incluye en la aplicación del navegador; se deben configurar sus restricciones de dominio en Mapbox. Los tokens privados no se utilizan en el frontend.
+La aplicación se compila con `npm run build` o `docker build -t weride-frontend .`. No se requieren archivos de configuración generados ni una carpeta de scripts en este frontend.
 
 El botón de simulación registra una ruta demostrativa y solicita completar el viaje en el backend. El desbloqueo, los recorridos y los pagos de demostración conservan su condición de simulación académica.

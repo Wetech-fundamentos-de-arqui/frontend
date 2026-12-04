@@ -54,10 +54,14 @@ export class BookingHistoryApiEndpoint {
     const booking = normalizeBookingResponse(raw);
     const vehicle = vehicles.find(vehicle => vehicle.id === booking.vehicleId);
     const station = (id: string) => locations.find(location => location.id === id)?.name || (id ? `#${id}` : '—');
+    const destination = booking.destinationAddress?.trim() ||
+      (booking.destinationLat != null && booking.destinationLng != null
+        ? `${booking.destinationLat.toFixed(5)}, ${booking.destinationLng.toFixed(5)}`
+        : station(booking.endLocationId));
     return {
       ...booking,
       routeCoordinates: raw.routeCoordinates ?? [],
-      route: `${station(booking.startLocationId)} → ${station(booking.endLocationId)}`,
+      route: `${station(booking.startLocationId)} → ${destination}`,
       vehicleName: vehicle ? `${vehicle.brand} ${vehicle.model}` : `#${booking.vehicleId}`,
       image: vehicle?.image || '',
       startedAt: raw.actualStartDate ?? raw.startDate ?? null,

@@ -124,6 +124,12 @@ export class VehicleCard {
     return status === 'available' || status === 'maintenance' ? status : 'unavailable';
   }
 
+  getFeatureLabel(feature: string): string {
+    const key = 'garage.featureLabels.' + feature.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    const label = this.translate.instant(key);
+    return label === key ? feature : label;
+  }
+
   getStatusLabel(): string {
     return this.translate.instant(`garage.vehicle.statuses.${this.displayStatus()}`);
   }

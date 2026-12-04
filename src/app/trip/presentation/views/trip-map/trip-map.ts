@@ -3,8 +3,11 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { BookingsApiEndpoint } from '../../../../booking/infraestructure/bookings-api-endpoint';
 import { BookingStore } from '../../../../booking/application/booking.store';
 import { toDomainBooking } from '../../../../booking/infraestructure/booking-assembler';
-import {Component, OnDestroy, OnInit, signal, inject, computed} from '@angular/core';
-import { MapComponent, MarkerComponent} from 'ngx-mapbox-gl';
+import {Component, ElementRef, ViewChild, OnDestroy, OnInit, signal, inject, computed} from '@angular/core';
+import { MapComponent, MarkerComponent, GeoJSONSourceComponent, LayerComponent } from 'ngx-mapbox-gl';
+import type { Map as MapboxMap } from 'mapbox-gl';
+import type { LineString } from 'geojson';
+import { MatIcon } from '@angular/material/icon';
 import {LocationsApiEndpoint} from '../../../infrastructure/locations-api-endpoint';
 import {VehiclesApiEndpoint} from '../../../infrastructure/vehicles-api-endpoint';
 import {TripStore} from '../../../application/trip.store';
@@ -19,14 +22,14 @@ import {RateTripModal} from '../rate-trip-modal/rate-trip-modal';
 import {RatingsApiEndpoint} from '../../../infrastructure/ratings-api-endpoint';
 import {OfflineSyncService} from '../../../application/offline-sync.service';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {TranslateService} from '@ngx-translate/core';
+import {TranslateModule, TranslateService} from '@ngx-translate/core';
 import { ActiveBookingService } from '../../../../booking/application/active-booking.service';
 import { TripInitializerService } from '../../../application/trip-initializer.service';
 import { RouteCoordinate } from '../../../domain/model/trip.entity';
 
 @Component({
   selector: 'app-trip-map',
-  imports: [MapComponent, MarkerComponent, CommonModule, ActiveTripPanel],
+  imports: [MapComponent, MarkerComponent, GeoJSONSourceComponent, LayerComponent, MatIcon, CommonModule, TranslateModule, ActiveTripPanel],
   templateUrl: './trip-map.html',
   styleUrl: './trip-map.css'
 })
@@ -50,11 +53,103 @@ export class TripMap implements OnInit, OnDestroy {
   private routeCoordinates: RouteCoordinate[] = [];
   private routeBookingId: string | null = null;
   private routeDistance = 0;
+  @ViewChild('mapArea') private mapArea?: ElementRef<HTMLElement>;
+  private map?: MapboxMap;
+  private mapResizeObserver?: ResizeObserver;
+  private animationFrame?: number;
+  private resolveAnimation?: (finished: boolean) => void;
+  private destroyed = false;
+  readonly simulating = signal(false);
+  readonly simulationProgress = signal(0);
+  readonly simulationPoints = signal<RouteCoordinate[]>([]);
+  readonly completionFailed = signal(false);
+  readonly simulationPosition = computed<[number, number] | null>(() => {
+    const points = this.simulationPoints();
+    if (!points.length) return null;
+    const step = this.simulationProgress() * (points.length - 1);
+    const from = points[Math.floor(step)], to = points[Math.min(Math.floor(step) + 1, points.length - 1)];
+    const fraction = step % 1;
+    return [from.lng + (to.lng - from.lng) * fraction, from.lat + (to.lat - from.lat) * fraction];
+  });
+  readonly simulationRoute = computed<LineString>(() => ({
+    type: 'LineString', coordinates: this.simulationPoints().map(point => [point.lng, point.lat])
+  }));
+  readonly simulationTrail = computed<LineString>(() => {
+    const points = this.simulationPoints(), position = this.simulationPosition();
+    if (!position) return { type: 'LineString', coordinates: [] };
+    const count = Math.floor(this.simulationProgress() * (points.length - 1)) + 1;
+    return { type: 'LineString', coordinates: [...points.slice(0, count).map(p => [p.lng, p.lat]), position] };
+  });
+
+  onMapLoad(event: { target: MapboxMap }) {
+    this.map = event.target;
+    this.mapResizeObserver?.disconnect();
+    this.mapResizeObserver = new ResizeObserver(() => this.map?.resize());
+    if (this.mapArea) this.mapResizeObserver.observe(this.mapArea.nativeElement);
+    if (this.simulationPoints().length) this.fitSimulationRoute();
+  }
+
+  private fitSimulationRoute() {
+    const points = this.simulationPoints();
+    if (!this.map || !points.length) return;
+    const lngs = points.map(p => p.lng), lats = points.map(p => p.lat);
+    this.map.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], {
+      padding: { top: 64, bottom: 110, left: 48, right: 48 }, maxZoom: 15, duration: 0
+    });
+  }
+
+  async simulateTrip(): Promise<void> {
+    if (this.bookingBusy() || this.simulating() || this.destroyed) return;
+    const booking = this.activeBookingService.getActiveBooking();
+    if (!booking || !this.currentVehicle() || !this.tripStartTime()) return;
+    // A failed save must resend the same frozen metrics, without generating another ride.
+    if (this.pendingCompletion?.bookingId === booking.id) { await this.endTrip(true); return; }
+    const free = booking.destinationLat != null && booking.destinationLng != null
+      ? { lat: booking.destinationLat, lng: booking.destinationLng } : undefined;
+    const route = this.simulateRoute(booking.startLocationId, booking.endLocationId, free);
+    if (!route) { this.showMessage(this.translate.instant('trip.simulation.noRoute'), 'error'); return; }
+    this.completionFailed.set(false);
+    this.simulationPoints.set(route.points);
+    this.simulationProgress.set(0);
+    this.simulating.set(true);
+    this.fitSimulationRoute();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.mapArea?.nativeElement.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    const finished = await new Promise<boolean>(resolve => {
+      this.resolveAnimation = resolve;
+      let started: number | undefined;
+      const frame = (now: number) => {
+        if (this.destroyed || !this.simulating()) { resolve(false); return; }
+        started ??= now;
+        const progress = reducedMotion ? 1 : Math.min(1, (now - started) / 8000);
+        this.simulationProgress.set(progress);
+        if (progress < 1) this.animationFrame = requestAnimationFrame(frame);
+        else { this.animationFrame = undefined; this.resolveAnimation = undefined; resolve(true); }
+      };
+      this.animationFrame = requestAnimationFrame(frame);
+    });
+    this.simulating.set(false);
+    if (!finished || this.destroyed || this.activeBookingService.getActiveBooking()?.id !== booking.id) return;
+    await this.endTrip(true);
+    if (!this.completionFailed()) this.simulationPoints.set([]);
+  }
+
+  cancelSimulation(): void {
+    if (!this.simulating()) return;
+    if (this.animationFrame !== undefined) cancelAnimationFrame(this.animationFrame);
+    this.animationFrame = undefined;
+    this.simulating.set(false);
+    this.simulationProgress.set(0);
+    this.simulationPoints.set([]);
+    this.resolveAnimation?.(false);
+    this.resolveAnimation = undefined;
+  }
 
   userLocation = signal<[number, number] | null>(null);
   // Un vehículo se oculta solo si tiene una reserva activa que lo ocupa en los próximos 15 min (disponibilidad real del backend).
   private hiddenVehicleIds = signal(new Set<string>());
   private async refreshBusyVehicles(): Promise<void> {
+    if (this.destroyed) return;
     const now = new Date(), soon = new Date(now.getTime() + 15 * 60000);
     const busy = await Promise.all(this.tripStore.vehicles().filter(v => v.status === 'available').map(async v => {
       try { return (await firstValueFrom(this.bookingsApi.availability(v.id, now, soon))).available ? null : v.id; }
@@ -99,7 +194,7 @@ export class TripMap implements OnInit, OnDestroy {
   async ngOnInit(): Promise<void> {
     this.loadLocations();
     this.loadVehicles();
-    setTimeout(() => void this.refreshBusyVehicles(), 2000);
+    setTimeout(() => { if (!this.destroyed) void this.refreshBusyVehicles(); }, 2000);
     this.startLocationTracking();
     this.startTripUpdates();
 
@@ -107,6 +202,7 @@ export class TripMap implements OnInit, OnDestroy {
     if (!this.isActiveTrip()) {
       // Esperar un momento para que las ubicaciones y vehículos se carguen
       setTimeout(async () => {
+        if (this.destroyed) return;
         let activeBooking;
         try { activeBooking = await this.activeBookingService.checkAndStoreActiveBooking(this.auth.userId); }
         catch { this.showMessage('No se pudo consultar tu reserva activa', 'error'); return; }
@@ -132,7 +228,7 @@ export class TripMap implements OnInit, OnDestroy {
 
     // Try to sync offline data on component init if there's connection
     setTimeout(() => {
-      if (!this.connectionError()) {
+      if (!this.destroyed && !this.connectionError()) {
         this.syncOfflineData();
       }
     }, 2000);
@@ -328,6 +424,7 @@ export class TripMap implements OnInit, OnDestroy {
 
   // ponytail: GPS is captured while the map is open; background tracking requires a native client.
   recordRoutePosition(point: RouteCoordinate): void {
+    if (this.simulating()) return;
     const booking = this.activeBookingService.getActiveBooking();
     if (!this.isActiveTrip() || !booking || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)
         || Math.abs(point.lat) > 90 || Math.abs(point.lng) > 180) return;
@@ -407,12 +504,13 @@ export class TripMap implements OnInit, OnDestroy {
   }
 
   async endTrip(simulate = false) {
-    if (this.bookingBusy()) return;
+    if (this.bookingBusy() || this.simulating() || this.destroyed) return;
     const booking = this.activeBookingService.getActiveBooking();
     const vehicle = this.currentVehicle();
     const start = this.tripStartTime();
     if (!booking || !vehicle || !start) { this.showMessage('No hay una reserva activa para finalizar', 'error'); return; }
     this.bookingBusy.set(true);
+    this.completionFailed.set(false);
     try {
       let pending = this.pendingCompletion;
       if (!pending || pending.bookingId !== booking.id) {
@@ -454,6 +552,8 @@ export class TripMap implements OnInit, OnDestroy {
       this.routeCoordinates = [];
       this.routeBookingId = null;
       this.routeDistance = 0;
+      this.simulationPoints.set([]);
+      this.simulationProgress.set(0);
       this.bookingStore.setActiveBooking(null);
       this.completedBookingId = booking.id;
       this.activeBookingService.clearActiveBooking();
@@ -464,11 +564,13 @@ export class TripMap implements OnInit, OnDestroy {
       this.currentBattery.set(0);
       this.estimatedDistance.set(0);
     } catch {
+      this.completionFailed.set(true);
       this.showMessage('No se pudo finalizar el viaje. Tu reserva sigue activa; intenta nuevamente.', 'error');
     } finally { this.bookingBusy.set(false); }
   }
 
   async changeDestination() {
+    if (this.bookingBusy() || this.simulating() || this.pendingCompletion) return;
     const booking = this.activeBookingService.getActiveBooking();
     if (!booking) { this.showMessage('No hay una reserva activa para cambiar el destino', 'error'); return; }
     try {
@@ -482,6 +584,7 @@ export class TripMap implements OnInit, OnDestroy {
   }
 
   openReportProblemModal() {
+    if (this.bookingBusy() || this.simulating() || this.pendingCompletion) return;
     const vehicle = this.currentVehicle();
     if (!vehicle) return;
 
@@ -532,6 +635,9 @@ export class TripMap implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
+    this.cancelSimulation();
+    this.mapResizeObserver?.disconnect();
     clearInterval(this.availabilityInterval);
     if(this.watchId) {
       navigator.geolocation.clearWatch(this.watchId);

@@ -1,38 +1,6 @@
-.app-container {
-  display: flex;
-  min-height: 100vh;
-  background-color: #f9fafb;
-}
-
-.main-content {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  margin-left: 260px;
-  padding-top: 60px;
-  transition: margin-left 0.3s ease;
-}
-
-.main-content.sidebar-collapsed {
-  margin-left: 0;
-}
-
-.content-wrapper {
-  flex: 1;
-  padding: 2rem;
-}
-
-/* El menú mide 180px en este rango (sidebar.css): el margen debe coincidir. */
-@media (min-width: 900px) and (max-width: 1700px) {
-  .main-content {
-    margin-left: 180px;
-  }
-}
-
-@media (max-width: 768px) {
-  .main-content {
-    margin-left: 0;
-  }
-}
-
+.app-container { display: flex; min-height: 100vh; background: #f9fafb; }
+.main-content { flex: 1; min-width: 0; margin-left: 240px; padding-top: 64px; transition: margin-left .2s; }
+.main-content.sidebar-collapsed { margin-left: 0; }
+.content-wrapper { padding: clamp(16px, 2.5vw, 32px); }
+.sidebar-backdrop { position: fixed; inset: 64px 0 0; z-index: 998; border: 0; background: #11182766; }
+@media (max-width: 1023px) { .main-content { margin-left: 0; } }

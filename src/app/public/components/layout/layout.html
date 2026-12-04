@@ -1,8 +1,11 @@
 <div class="app-container">
   <app-sidebar [collapsed]="sidebarCollapsed"></app-sidebar>
+  @if (mobile && !sidebarCollapsed) {
+    <button class="sidebar-backdrop" [attr.aria-label]="'navigation.closeMenu' | translate" (click)="closeSidebar()" tabindex="-1"></button>
+  }
 
   <div class="main-content" [class.sidebar-collapsed]="sidebarCollapsed">
-    <app-header (sidebarToggle)="toggleSidebar()"></app-header>
+    <app-header [sidebarExpanded]="!sidebarCollapsed" (sidebarToggle)="toggleSidebar()"></app-header>
     <div class="content-wrapper">
       <router-outlet></router-outlet>
     </div>

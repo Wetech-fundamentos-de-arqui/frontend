@@ -86,7 +86,7 @@
         <div class="info-row">
           <span class="label">{{ 'garage.pricePerMinute' | translate }}:</span>
           <span class="value price-value"
-            >${{ vehicle.pricePerMinute }}/min</span
+            >USD {{ vehicle.pricePerMinute | number:'1.2-2' }}/min</span
           >
         </div>
         <div class="info-row">
@@ -142,7 +142,7 @@
                 <span *ngSwitchDefault>check_circle</span>
               </ng-container>
             </mat-icon>
-            {{ feature }}
+            {{ getFeatureLabel(feature) }}
           </mat-chip>
         </mat-chip-set>
       </div>

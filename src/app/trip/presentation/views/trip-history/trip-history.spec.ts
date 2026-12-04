@@ -69,6 +69,13 @@ describe('Booking-backed trip history', () => {
     expect(component.formatDate(null)).toBe('—');
   });
 
+  it('shows the saved free destination instead of repeating the pickup station', () => {
+    setup();
+    page(0, [{ ...booking, endLocationId: 1, destinationLat: -12.12, destinationLng: -77.12, destinationAddress: 'Parque Kennedy' }], 1);
+    expect(component.trips[0].route).toBe('Inicio → Parque Kennedy');
+    expect(fixture.nativeElement.querySelector('.trip-card h3').textContent).toContain('Parque Kennedy');
+  });
+
   it('opens a completed booking summary by ID even when it is outside the current page', () => {
     setup('completed-uuid');
     http.expectOne(api + '/bookings/history/completed-uuid').flush(booking);

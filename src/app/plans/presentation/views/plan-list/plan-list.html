@@ -1,63 +1,36 @@
-<div class="plans-layout">
-  <div class="plan-list-section">
-    <h2>{{ 'plans.title' | translate }}</h2>
-    <div *ngIf="loading$ | async" class="loading">{{ 'plans.loading' | translate }}</div>
-    <button
-      class="plan-card-btn"
-      *ngFor="let plan of (plans$ | async)"
-      (click)="selectPlan(plan)"
-    >
-      <span class="plan-title">{{ plan.name }}</span>
-      <mat-icon>chevron_right</mat-icon>
-    </button>
-  </div>
-
-  <div
-    class="plan-detail-section"
-    *ngIf="(selectedPlan$ | async) as selectedPlan"
-  >
-    <mat-card class="detail-card">
-      <mat-card-header>
-        <mat-card-title [style.color]="selectedPlan.color"
-          >{{ selectedPlan.name }}</mat-card-title
-        >
-      </mat-card-header>
-      <mat-card-content>
-        <p class="plan-description">{{ selectedPlan.description }}</p>
-        <div class="plan-info">
-          <p>
-            <strong>{{ 'plans.duration' | translate }}:</strong> {{ getFormattedDuration(selectedPlan) }}
-          </p>
-          <p><strong>{{ 'plans.price' | translate }}:</strong> {{ getFormattedPrice(selectedPlan) }}</p>
-          <p>
-            <strong>{{ 'plans.pricePerMinute' | translate }}:</strong> ${{ selectedPlan.pricePerMinute
-            }}
-          </p>
-          <p>
-            <strong>{{ 'plans.discount' | translate }}:</strong> {{ selectedPlan.discountPercentage }}%
-          </p>
-          <p>
-            <strong>{{ 'plans.freeMinutesPerMonth' | translate }}:</strong> {{
-            selectedPlan.freeMinutesPerMonth }}
-          </p>
+<section class="plans-layout">
+  <header class="plans-heading">
+    <h1>{{ 'plans.title' | translate }}</h1>
+    <p>{{ 'plans.subtitle' | translate }}</p>
+  </header>
+  @if (loading$ | async) { <p role="status">{{ 'plans.loading' | translate }}</p> }
+  @let selectedPlan = selectedPlan$ | async;
+  @let plans = plans$ | async;
+  <div class="plans-grid">
+    @for (plan of plans; track plan.id) {
+      <article class="plan-card" [class.selected]="selectedPlan?.id === plan.id">
+        <div class="plan-card-heading">
+          <h2>{{ plan.name }}</h2>
+          @if (plan.isPopular) { <span class="popular-badge">{{ 'plans.popular' | translate }}</span> }
         </div>
-        <div class="plan-benefits">
-          <h4>{{ 'plans.benefits' | translate }}:</h4>
-          <ul>
-            <li *ngFor="let benefit of selectedPlan.benefits">{{ benefit }}</li>
-          </ul>
-        </div>
-      </mat-card-content>
-      <mat-card-actions>
-        <button
-          mat-raised-button
-          color="primary"
-          class="pay-button"
-          (click)="onPayment(selectedPlan)"
-        >
-          {{ 'plans.pay' | translate }}
+        <p class="plan-description">{{ plan.description }}</p>
+        <p class="plan-price">{{ getFormattedPrice(plan) }} <span>/ {{ getFormattedDuration(plan) }}</span></p>
+        <dl class="plan-comparison">
+          <div><dt>{{ 'plans.pricePerMinute' | translate }}</dt><dd>{{ plan.currency || 'USD' }} {{ plan.pricePerMinute | number:'1.2-2' }}</dd></div>
+          <div><dt>{{ 'plans.freeMinutesPerMonth' | translate }}</dt><dd>{{ plan.freeMinutesPerMonth }}</dd></div>
+          <div><dt>{{ 'plans.discount' | translate }}</dt><dd>{{ plan.discountPercentage }}%</dd></div>
+        </dl>
+        <button mat-stroked-button class="details-button" (click)="selectPlan(plan, selectedPlan?.id === plan.id)" [attr.aria-expanded]="selectedPlan?.id === plan.id" [attr.aria-controls]="'plan-benefits-' + plan.id">
+          {{ (selectedPlan?.id === plan.id ? 'plans.hideDetails' : 'plans.details') | translate }}<mat-icon>{{ selectedPlan?.id === plan.id ? 'expand_less' : 'expand_more' }}</mat-icon>
         </button>
-      </mat-card-actions>
-    </mat-card>
+        <div class="plan-benefits" [id]="'plan-benefits-' + plan.id" [hidden]="selectedPlan?.id !== plan.id">
+          <h3>{{ 'plans.benefits' | translate }}</h3>
+          <ul>@for (benefit of plan.benefits; track $index) { <li><mat-icon aria-hidden="true">check_circle</mat-icon><span>{{ benefit }}</span></li> }</ul>
+          <button mat-flat-button (click)="onPayment(plan)">{{ 'plans.pay' | translate }}</button>
+        </div>
+      </article>
+    } @empty {
+      @if (!(loading$ | async)) { <p>{{ 'plans.empty' | translate }}</p> }
+    }
   </div>
-</div>
+</section>

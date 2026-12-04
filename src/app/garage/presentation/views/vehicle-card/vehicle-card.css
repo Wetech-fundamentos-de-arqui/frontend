@@ -13,6 +13,7 @@
 .vehicle-card mat-card-header {
   position: relative;
   padding-bottom: 16px;
+  padding-right: 48px;
 }
 
 .favorite-btn {
@@ -27,9 +28,13 @@
 
 .vehicle-card img {
   height: 200px;
-  object-fit: cover;
+  object-fit: contain;
+  width: 100%;
+  padding: 16px;
+  background: #fafafa;
 }
 
+mat-card-content { flex: 1; }
 .vehicle-info {
   flex: 1;
 }
@@ -91,7 +96,7 @@ mat-card-actions button {
 
 @media (max-width: 768px) {
   .vehicle-card img {
-    height: 150px;
+    height: 200px;
   }
 }
 

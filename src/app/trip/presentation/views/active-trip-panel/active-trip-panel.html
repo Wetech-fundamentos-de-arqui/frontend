@@ -1,19 +1,32 @@
 @if (currentVehicle() && currentLocation() && destinationLocation()) {
 <div class="trip-info-panel">
   <div class="trip-header">
-    <h3 class="trip-title">Viaje en Curso</h3>
+    <h3 class="trip-title">{{ 'trip.live.title' | translate }}</h3>
     <div class="header-actions">
-      <button class="report-problem-button" [disabled]="busy()" (click)="reportProblem()" title="{{ 'trip.reportProblem.reportButton' | translate }}">
+      <button class="report-problem-button" [disabled]="busy() || completionFailed()" (click)="reportProblem()" [attr.aria-label]="'trip.reportProblem.reportButton' | translate">
         <span class="button-icon">⚠️</span>
       </button>
-      <button class="end-trip-button" [disabled]="busy()" (click)="endTrip()">Finalizar</button>
+      <button class="end-trip-button" [disabled]="busy()" (click)="endTrip()">{{ 'trip.live.finish' | translate }}</button>
     </div>
   </div>
   <div class="trip-status">
     <div class="status-indicator"></div>
-    <span class="status-text">Viaje en progreso</span>
+    <span class="status-text">{{ 'trip.live.inProgress' | translate }}</span>
   </div>
 
+  <div class="simulation-controls">
+    @if (simulating()) {
+      <div class="simulation-progress"><strong>{{ 'trip.simulation.riding' | translate }}</strong><span>{{ (simulationProgress() * 100) | number:'1.0-0' }}%</span></div>
+      <progress [value]="simulationProgress()" max="1" [attr.aria-label]="'trip.simulation.progress' | translate"></progress>
+      <button class="cancel-simulation-button" type="button" (click)="onCancelSimulation.emit()">{{ 'trip.simulation.cancel' | translate }}</button>
+    } @else {
+      <button type="button" class="simulate-trip-button" [disabled]="busy()" [attr.aria-busy]="busy()" (click)="simulateTrip()">
+        {{ (busy() ? 'trip.simulation.saving' : completionFailed() ? 'trip.simulation.retry' : 'trip.simulation.start') | translate }}
+      </button>
+    }
+    <p class="simulation-hint">{{ 'trip.simulation.hint' | translate }}</p>
+    @if (completionFailed()) { <p class="save-error" role="alert">{{ 'trip.simulation.saveError' | translate }}</p> }
+  </div>
   <div class="vehicle-trip-info">
     <div class="vehicle-trip-header">
       <img [src]="currentVehicle()!.image" [alt]="currentVehicle()!.brand" class="vehicle-trip-image">
@@ -27,7 +40,7 @@
       <div class="trip-stat">
         <div class="stat-icon">🔋</div>
         <div class="stat-content">
-          <span class="stat-label">Batería</span>
+          <span class="stat-label">{{ 'trip.live.battery' | translate }}</span>
           <span class="stat-value" [style.color]="currentBattery() > 50 ? '#10b981' : currentBattery() > 20 ? '#f59e0b' : '#ef4444'">
             {{currentBattery()}}%
           </span>
@@ -37,7 +50,7 @@
       <div class="trip-stat">
         <div class="stat-icon">⏱️</div>
         <div class="stat-content">
-          <span class="stat-label">Tiempo transcurrido</span>
+          <span class="stat-label">{{ 'trip.live.elapsed' | translate }}</span>
           <span class="stat-value">{{elapsedTime()}}</span>
         </div>
       </div>
@@ -45,7 +58,7 @@
       <div class="trip-stat">
         <div class="stat-icon">⏳</div>
         <div class="stat-content">
-          <span class="stat-label">Tiempo restante</span>
+          <span class="stat-label">{{ 'trip.live.remaining' | translate }}</span>
           <span class="stat-value">{{remainingTime()}}</span>
         </div>
       </div>
@@ -53,7 +66,7 @@
       <div class="trip-stat">
         <div class="stat-icon">📍</div>
         <div class="stat-content">
-          <span class="stat-label">Distancia estimada</span>
+          <span class="stat-label">{{ 'trip.live.distance' | translate }}</span>
           <span class="stat-value">{{estimatedDistance() | number:'1.1-1'}} km</span>
         </div>
       </div>
@@ -63,7 +76,7 @@
       <div class="route-point">
         <div class="route-dot start-dot"></div>
         <div class="route-details">
-          <span class="route-label">Origen</span>
+          <span class="route-label">{{ 'trip.live.origin' | translate }}</span>
           <span class="route-name">{{currentLocation()!.name}}</span>
         </div>
       </div>
@@ -71,24 +84,19 @@
       <div class="route-point">
         <div class="route-dot destination-dot"></div>
         <div class="route-details">
-          <span class="route-label">Destino</span>
+          <span class="route-label">{{ 'trip.live.destination' | translate }}</span>
           <span class="route-name">{{destinationLocation()!.name}}</span>
           @if (destinationEstimate(); as estimate) {
             <span class="route-estimate">
               {{ 'booking.destination.estimate' | translate }}:
-              {{ estimate.distance | number:'1.1-1' }} km · {{ estimate.minutes }} min · $ {{ estimate.cost | number:'1.2-2' }}
+              {{ estimate.distance | number:'1.1-1' }} km · {{ estimate.minutes }} min · USD {{ estimate.cost | number:'1.2-2' }}
             </span>
           }
         </div>
       </div>
     </div>
 
-    <button type="button" class="simulate-trip-button" [disabled]="busy()" [attr.aria-busy]="busy()" (click)="simulateTrip()">
-      {{ busy() ? 'Finalizando viaje…' : 'Simular y finalizar' }}
-    </button>
-    <p class="simulation-hint" aria-live="polite">Genera un recorrido simulado hasta tu destino y lo guarda en el historial.</p>
-
-    <button class="change-destination-button" [disabled]="busy()" (click)="changeDestination()">
+    <button class="change-destination-button" [disabled]="busy() || completionFailed()" (click)="changeDestination()">
       <span class="button-icon">📍</span>
       {{ 'booking.destination.change' | translate }}
     </button>

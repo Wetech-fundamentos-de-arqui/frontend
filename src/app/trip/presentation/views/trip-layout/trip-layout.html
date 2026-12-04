@@ -1,2 +1,5 @@
-<app-trip-map></app-trip-map>
-<app-trip-details></app-trip-details>
+<h1>{{ 'navigation.trip' | translate }}</h1>
+<div class="trip-layout" [class.active]="store.isActiveTrip()">
+  @if (!store.isActiveTrip()) { <app-trip-details></app-trip-details> }
+  <app-trip-map></app-trip-map>
+</div>
