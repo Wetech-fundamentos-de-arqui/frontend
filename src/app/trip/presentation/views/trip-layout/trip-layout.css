@@ -3,3 +3,7 @@ h1 { margin: 0 0 20px; color: #1f2937; }
 .trip-layout.active { grid-template-columns: minmax(0, 1fr); }
 .trip-layout > * { min-width: 0; }
 @media (max-width: 1099px) { .trip-layout { grid-template-columns: minmax(0, 1fr); } }
+/* La columna lateral y el mapa llenan el alto visible: 136px de cabecera y titulo + 32px de padding inferior. */
+@media (min-width: 1100px) {
+  .trip-layout { align-items: stretch; grid-template-rows: minmax(0, 1fr); height: calc(100dvh - 168px); min-height: 520px; }
+}

@@ -167,3 +167,16 @@ body {
     font-weight: 700;
   }
 }
+
+/* Report-problem modal: directional step transition (View Transitions API, ignored where unsupported). */
+:root[data-rp-direction]::view-transition-old(root),
+:root[data-rp-direction]::view-transition-new(root) { animation: none; }
+:root[data-rp-direction]::view-transition-group(rp-step) { animation-duration: 420ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+:root[data-rp-direction]::view-transition-old(rp-step) { animation: 220ms cubic-bezier(0.4, 0, 1, 1) both rp-step-out; }
+:root[data-rp-direction]::view-transition-new(rp-step) { animation: 420ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both rp-step-in; }
+:root[data-rp-direction='back']::view-transition-old(rp-step) { animation-name: rp-step-out-back; }
+:root[data-rp-direction='back']::view-transition-new(rp-step) { animation-name: rp-step-in-back; }
+@keyframes rp-step-out { to { opacity: 0; transform: translateX(-28px); filter: blur(3px); } }
+@keyframes rp-step-in { from { opacity: 0; transform: translateX(36px); filter: blur(3px); } }
+@keyframes rp-step-out-back { to { opacity: 0; transform: translateX(28px); filter: blur(3px); } }
+@keyframes rp-step-in-back { from { opacity: 0; transform: translateX(-36px); filter: blur(3px); } }

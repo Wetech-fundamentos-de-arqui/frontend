@@ -163,7 +163,7 @@ export class GarageLayout implements OnInit {
   openReportProblemModal(vehicle: Vehicle) {
     const reportDialog = this.dialog.open(ReportProblemModal, {
       data: vehicle,
-      width: '900px',
+      width: '680px',
       maxWidth: '95vw',
       maxHeight: '90vh',
       panelClass: 'report-problem-dialog',
